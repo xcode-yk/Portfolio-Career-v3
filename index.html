@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Fahri Atanto — Manga Portfolio v3 | 表紙</title>
+<meta name="description" content="Ryan Fahri Atanto's manga portfolio — Network Operation Engineer from Klaten. Read like a manga: cover, chapter by chapter.">
+<link rel="icon" href="./assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Dela+Gothic+One&family=Comic+Neue:wght@400;700&family=Patrick+Hand&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — B/W first, muted vermilion accent only ============ */
+:root{
+  --paper:#fffdf8;
+  --ink:#171513;
+  --verm:#a63a2a; /* muted, faded torii red — small accents only */
+  --leaf:#4e7d46; /* muted leaf green — About accent, small touches only */
+  --border:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --burst:polygon(50% 0,61% 18%,80% 8%,76% 30%,96% 32%,84% 50%,96% 68%,76% 70%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,24% 70%,4% 68%,16% 50%,4% 32%,24% 30%,20% 8%,39% 18%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+img{max-width:100%}
+button{font-family:inherit}
+.jp{font-family:'Dela Gothic One','Bangers',sans-serif}
+a{color:inherit}
+
+/* ============ SHARED — manga page furniture ============ */
+.page-frame{
+  position:absolute;inset:12px;z-index:3;pointer-events:none;
+  border:2px solid rgba(255,253,248,.55);
+  outline:1px solid rgba(23,21,19,.35);outline-offset:5px;
+  /* manuscript crop marks at the 4 corners */
+  background-image:
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9));
+  background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
+  background-position:left 0 top 0,left 0 top 0,right 0 top 0,right 0 top 0,left 0 bottom 0,left 0 bottom 0,right 0 bottom 0,right 0 bottom 0;
+  background-repeat:no-repeat;
+}
+/* registration mark, top centre of the frame */
+.page-frame::before{
+  content:"";position:absolute;top:-9px;left:50%;margin-left:-8px;
+  width:16px;height:16px;border:2px solid rgba(255,253,248,.9);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,253,248,.9) 2px,transparent 2.5px);
+}
+/* page diamond, bottom centre of the frame */
+.page-frame::after{
+  content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;
+  width:12px;height:12px;background:var(--verm);
+  border:2px solid var(--paper);
+  transform:rotate(45deg);
+}
+.leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.leaf{
+  position:absolute;top:-8%;left:var(--x);width:var(--s);height:var(--s);
+  opacity:var(--o);
+  animation:leafFall var(--dur) linear var(--delay) infinite;
+  will-change:transform;
+}
+.leaf svg{display:block;width:100%;height:100%;animation:leafFlutter 2.6s ease-in-out infinite alternate}
+@keyframes leafFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  25%{transform:translate3d(var(--sway),26vh,0) rotate(100deg)}
+  50%{transform:translate3d(calc(var(--sway) * -1),52vh,0) rotate(190deg)}
+  75%{transform:translate3d(var(--sway),78vh,0) rotate(280deg)}
+  100%{transform:translate3d(0,108vh,0) rotate(350deg)}
+}
+@keyframes leafFlutter{
+  from{transform:rotate(-14deg) scaleY(1)}
+  to{transform:rotate(14deg) scaleY(.82)}
+}
+.bg-scroll{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,calc(var(--sy,0)*1px),0)}
+.bg-mouse{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx,0)*8px),calc(var(--my,0)*6px),0)}
+.bg-anim{position:absolute;inset:0;animation:kenburns 34s ease-in-out infinite alternate}
+@keyframes kenburns{
+  from{transform:scale(1.02) translate(0,0)}
+  to{transform:scale(1.12) translate(-1.5%,-1%)}
+}
+.sfx{
+  font-family:'Dela Gothic One',sans-serif;
+  color:var(--verm);
+  text-shadow:3px 3px 0 #fff,6px 6px 0 var(--ink);
+}
+/* ink impact burst behind an SFX — classic manga impact frame (Hero only;
+   Start's ドン is small and burst-free) */
+.hero-sfx::before{
+  content:"";position:absolute;inset:-34px -44px;z-index:-1;
+  background:var(--ink);clip-path:var(--burst);opacity:.9;
+}
+/* concentration lines (集中線) behind the big titles */
+.start-burst{
+  position:absolute;left:50%;top:31%;z-index:1;pointer-events:none;
+  width:min(720px,94vw);aspect-ratio:800/600;
+  transform:translate(calc(-50% + var(--mx,0)*10px),calc(-50% + var(--my,0)*8px));
+  opacity:.28;
+  /* lines fade toward the edges instead of hard-cutting at the frame */
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%);
+  mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%);
+}
+.hero-burst{
+  position:absolute;left:-12%;top:30%;z-index:1;pointer-events:none;
+  width:min(840px,78%);aspect-ratio:800/440;
+  transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*10px));
+  opacity:.2;
+}
+/* halftone gradient strips fading up from the page bottom */
+.start-halftone{
+  position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,253,248,.9) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.2;
+  -webkit-mask-image:linear-gradient(to top,#000 25%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 25%,transparent 90%);
+}
+.hero-halftone-b{
+  position:absolute;left:0;right:0;bottom:0;height:110px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.14;
+  -webkit-mask-image:linear-gradient(to top,#000 30%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 30%,transparent 90%);
+}
+
+/* ============ 00 START — Storm title screen ============ */
+#start{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#fff;overflow:hidden;
+}
+body.entered #start{display:none}
+.start-bg{background:url('./assets/img/sampul-flow-16x9.jpg') center/cover no-repeat;filter:blur(14px) saturate(.92);transition:filter 1.2s ease}
+body.unblur .start-bg{filter:blur(0) saturate(1)}
+.start-shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(23,21,19,.55),rgba(23,21,19,.30) 45%,rgba(23,21,19,.68));
+}
+#start .leaves{transform:translate3d(calc(var(--mx,0)*14px),calc(var(--my,0)*10px),0)}
+.start-inner{position:relative;z-index:2;padding:24px;max-width:920px;width:100%}
+.start-kicker{
+  font-weight:700;font-size:12px;letter-spacing:.35em;text-transform:uppercase;
+  opacity:.9;
+}
+.start-kicker::before,.start-kicker::after{
+  content:"◆";color:var(--verm);font-size:9px;margin:0 10px;vertical-align:2px;
+}
+.start-title{
+  font-family:'Bangers','Anton','Arial Black',sans-serif;
+  font-size:clamp(48px,12vw,112px);line-height:.94;letter-spacing:.02em;
+  color:#fff;margin-top:16px;
+  text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),10px 10px 0 rgba(0,0,0,.35);
+}
+/* ink brush sweep under the title — replaces the old diamond + red-white strip */
+.start-brush{
+  display:block;width:132px;height:18px;margin:20px auto 0;
+  opacity:.95;
+}
+.start-role{
+  margin-top:18px;display:inline-block;background:var(--ink);color:var(--paper);
+  padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.3em;
+}
+/* slanted manga label — diagonal-cut ends, vermilion marker */
+.start-role,.hero-role{
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+.start-role::before,.hero-role::before{
+  content:"◆";color:var(--verm);margin-right:9px;font-size:.85em;
+}
+.start-jp{font-family:'Dela Gothic One',sans-serif;font-size:15px;opacity:.9;margin-top:12px;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+#startBtn{
+  display:block;margin:28px auto 0;
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(16px,3.2vw,22px);letter-spacing:.18em;
+  color:var(--paper);background:none;border:0;box-shadow:none;
+  padding:6px 10px;cursor:pointer;
+  text-shadow:2px 2px 0 rgba(0,0,0,.65);
+  animation:blink 1.2s steps(2,start) infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+#startBtn:hover{letter-spacing:.22em}
+#startBtn:active{opacity:.7}
+#startBtn:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.start-hint{margin-top:16px;font-size:13px;opacity:.9;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+.start-foot{
+  position:absolute;bottom:16px;left:0;right:0;z-index:2;
+  font-size:8.5px;letter-spacing:.1em;opacity:.65;text-align:center;padding:0 16px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.start-prologue{font-size:9px;letter-spacing:.22em;opacity:.9}
+.start-prologue::before{content:"◆";color:var(--verm);margin-right:7px;font-size:7px}
+.start-prologue .jp{font-size:9px}
+.start-sfx{
+  position:absolute;top:14%;right:7%;z-index:2;
+  font-size:clamp(20px,3vw,28px);
+  text-shadow:1px 1px 0 #fff,2px 2px 0 var(--ink);
+  transform:rotate(6deg) translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px));
+  opacity:.95;
+}
+.start-sfx2{
+  position:absolute;bottom:15%;left:5%;z-index:2;
+  font-size:clamp(28px,4.5vw,46px);
+  transform:rotate(-8deg);
+  opacity:.9;
+}
+/* vertical chapter marker on the Start frame's left edge */
+.start-vert{
+  position:absolute;top:50%;left:20px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:14px;letter-spacing:.25em;
+  color:rgba(255,253,248,.85);text-shadow:1px 1px 0 rgba(0,0,0,.55);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+/* halftone corner tones — manga screentone at the frame corners */
+.start-tone{
+  position:absolute;width:110px;height:110px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,253,248,.9) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.16;
+}
+.start-tone.tl{top:22px;left:22px;
+  -webkit-mask-image:linear-gradient(135deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(135deg,#000 20%,transparent 75%);
+}
+.start-tone.br{bottom:22px;right:22px;
+  -webkit-mask-image:linear-gradient(315deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(315deg,#000 20%,transparent 75%);
+}
+.start-tone.tr{top:22px;right:22px;
+  -webkit-mask-image:linear-gradient(225deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(225deg,#000 20%,transparent 75%);
+}
+/* small maple leaves scattered on the top-right corner tone */
+.start-maple{position:absolute;z-index:2;pointer-events:none}
+.start-maple.m1{top:36px;right:44px;width:18px;transform:rotate(18deg)}
+.start-maple.m2{top:62px;right:28px;width:13px;transform:rotate(-24deg)}
+
+/* ============ PAGE TURN overlay (ink fade + SFX) ============ */
+#pageTurn{
+  position:fixed;inset:0;z-index:100;
+  background:var(--ink);
+  background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);
+  background-size:14px 14px;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+#pageTurn.on{opacity:1;pointer-events:auto}
+#pageTurn .pt-sfx{
+  font-family:'Dela Gothic One',sans-serif;
+  font-size:clamp(64px,14vw,140px);color:var(--paper);
+  transform:rotate(-6deg);opacity:0;transition:opacity .2s ease;
+}
+#pageTurn.on .pt-sfx{opacity:1}
+
+/* ============ MAIN (hidden until entering from Start) ============ */
+#main{display:none}
+body.entered #main{display:block}
+
+/* ============ 01 HERO — 表紙 (Cover) — one manga page ============ */
+#hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;color:#fff;
+}
+.hero-bg{background:url('./assets/img/sampul-flow-portrait.jpg') center 32%/cover no-repeat}
+@media (min-width:768px){
+  .hero-bg{
+    background-image:url('./assets/img/sampul-flow-16x9.jpg');
+    background-position:center;
+  }
+}
+.hero-shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(23,21,19,.34),rgba(23,21,19,0) 30%,rgba(23,21,19,0) 52%,rgba(23,21,19,.66));
+}
+#hero .leaves{transform:translate3d(calc(var(--mx,0)*14px),calc(var(--my,0)*10px),0)}
+.hero-halftone{
+  position:absolute;width:220px;height:220px;top:-40px;left:-40px;z-index:1;
+  background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);
+  background-size:12px 12px;opacity:.16;transform:rotate(12deg);pointer-events:none;
+}
+.hero-speedlines{
+  position:absolute;top:0;right:0;width:320px;height:220px;z-index:1;pointer-events:none;
+  transform:translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px));
+}
+.hero-sfx{
+  position:absolute;top:11%;right:4%;z-index:2;
+  font-size:clamp(56px,10vw,110px);
+  transform:rotate(8deg) translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px));
+}
+.hero-vert{
+  position:absolute;top:38%;right:16px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:22px;letter-spacing:.2em;
+  color:#fff;text-shadow:2px 2px 0 var(--ink);
+}
+.hero-vert-l{
+  position:absolute;top:38%;left:16px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:18px;letter-spacing:.2em;
+  color:#fff;text-shadow:2px 2px 0 var(--ink);opacity:.85;
+}
+.hero-head{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:22px 24px 0;width:100%;max-width:1280px;margin:0 auto;
+}
+.hero-kicker{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  filter:drop-shadow(4px 4px 0 var(--ink));
+  padding:6px 12px;font-weight:700;font-size:12px;letter-spacing:.25em;
+}
+.hero-kicker .jp{color:var(--verm)}
+.hero-page{
+  flex:none;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:5px 10px;font-weight:700;font-size:12px;letter-spacing:.15em;
+}
+.hero-page i{display:inline-block;width:8px;height:8px;background:var(--verm);margin-right:7px;font-style:normal}
+.hero-inner{
+  position:relative;z-index:2;
+  padding:24px 24px 56px;width:100%;max-width:1280px;margin:0 auto;
+}
+.hero-title{
+  font-family:'Bangers','Anton','Arial Black',sans-serif;
+  font-size:clamp(52px,11vw,118px);line-height:.94;
+  color:#fff;
+  text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),9px 9px 0 rgba(0,0,0,.3);
+}
+.hero-role{
+  display:inline-block;margin-top:16px;background:var(--ink);color:var(--paper);
+  padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.28em;
+}
+.hero-tagline{
+  position:relative;
+  margin-top:20px;max-width:560px;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-top:6px solid var(--verm);box-shadow:var(--shadow);
+  outline:1px solid var(--ink);outline-offset:4px;
+  padding:16px 18px;transform:rotate(-.6deg);
+}
+/* manga caption-box tab — vertical "narration" label on the box edge */
+.hero-tagline::before{
+  content:"語り";position:absolute;left:-13px;top:12px;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:11px;letter-spacing:.1em;
+  background:var(--ink);color:var(--paper);padding:6px 3px;
+}
+/* folded corner (dog-ear) */
+.hero-tagline::after{
+  content:"";position:absolute;top:0;right:0;width:0;height:0;
+  border-style:solid;border-width:0 22px 22px 0;
+  border-color:transparent var(--ink) transparent transparent;
+}
+.hero-tagline p{
+  font-family:'Comic Neue','Patrick Hand',cursive;
+  font-size:clamp(17px,2.6vw,21px);line-height:1.45;font-weight:700;
+}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.hero-cta{
+  display:inline-block;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  filter:drop-shadow(5px 5px 0 var(--ink));
+  padding:12px 26px;text-decoration:none;
+  font-family:'Bangers','Anton',sans-serif;font-size:20px;letter-spacing:.08em;
+}
+.hero-cta::before{content:"▶ ";color:var(--verm)}
+.hero-cta:hover{transform:translate(-2px,-2px);filter:drop-shadow(7px 7px 0 var(--ink))}
+.hero-cta:active{transform:translate(3px,3px);filter:drop-shadow(2px 2px 0 var(--ink))}
+.hero-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-note{
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;
+  color:var(--verm);background:var(--paper);
+  border:2px solid var(--ink);
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:4px 10px;transform:rotate(-1deg);
+}
+
+/* torn paper edge: Hero → Contents */
+.torn-svg{display:block;width:100%;height:26px;margin-top:-26px;position:relative;z-index:3}
+
+/* ============ CONTENTS — manga panels ============ */
+#daftar-isi{
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.06) 1px,transparent 1.2px);
+  background-size:16px 16px;
+  padding:56px 24px 90px;
+}
+.toc-inner{max-width:860px;margin:0 auto}
+.toc-title{
+  font-family:'Bangers','Anton',sans-serif;
+  font-size:clamp(36px,7vw,54px);letter-spacing:.04em;
+}
+.toc-title .jp{color:var(--verm);font-size:.62em}
+.toc-orn{display:flex;align-items:center;gap:12px;margin-top:10px}
+.toc-orn::before,.toc-orn::after{content:"";flex:1;height:3px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.toc-orn span{color:var(--ink);font-size:14px;letter-spacing:.3em}
+.toc-orn span b{color:var(--verm);font-weight:400}
+.toc-sub{font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;margin-top:12px;color:#555}
+.toc-list{list-style:none;margin-top:28px;display:grid;gap:16px}
+.toc-list li{
+  position:relative;
+  display:grid;grid-template-columns:84px 1fr;gap:2px 16px;align-items:center;
+  background:#fff;border:3px solid var(--ink);
+  /* manga panel: diagonal-cut opposite corners, hard offset shadow */
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  filter:drop-shadow(5px 5px 0 var(--ink));
+  padding:16px 18px;
+}
+/* vermilion chapter tab on the panel's left edge */
+.toc-list li::before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;
+  background:var(--verm);pointer-events:none;
+}
+.toc-list li::after{
+  content:"";position:absolute;bottom:0;right:0;width:56px;height:56px;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);
+  background-size:9px 9px;opacity:.14;
+}
+.toc-list li:nth-child(odd){transform:rotate(-.5deg)}
+.toc-list li:nth-child(even){transform:rotate(.5deg)}
+.toc-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--ink);color:var(--paper);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+  transform:rotate(1.5deg);
+}
+.toc-jp{grid-row:span 2;font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--verm)}
+.toc-name{font-family:'Bangers','Anton',sans-serif;font-size:26px;letter-spacing:.03em}
+.toc-name .toc-here{
+  font-family:'Rubik',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;
+  background:var(--ink);color:var(--paper);padding:3px 8px;margin-left:10px;vertical-align:middle;
+  white-space:nowrap;
+}
+.toc-desc{grid-column:2;font-size:15px;line-height:1.55;color:#333}
+.toc-desc em{font-family:'Comic Neue','Patrick Hand',cursive;font-style:normal;font-weight:700}
+.toc-note{
+  margin-top:28px;text-align:center;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;
+}
+@media (min-width:768px){
+  .toc-list li{grid-template-columns:110px 200px 1fr}
+  .toc-jp{grid-row:auto}
+  .toc-desc{grid-column:auto}
+}
+
+/* ============ 02 ABOUT — 第一話 (Chapter 1) ============ */
+#about{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.05) 1px,transparent 1.2px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+}
+.about-tone{
+  position:absolute;width:190px;height:190px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1.1px,transparent 1.2px);
+  background-size:11px 11px;opacity:.1;
+}
+.about-tone.tr{top:-30px;right:-30px;
+  -webkit-mask-image:linear-gradient(225deg,#000 25%,transparent 75%);
+  mask-image:linear-gradient(225deg,#000 25%,transparent 75%);
+}
+.about-tone.bl{bottom:-30px;left:-30px;
+  -webkit-mask-image:linear-gradient(45deg,#000 25%,transparent 75%);
+  mask-image:linear-gradient(45deg,#000 25%,transparent 75%);
+}
+.about-vert{
+  display:none; /* only on wide desktops — at 768px it collides with the title */
+  position:absolute;top:110px;left:18px;z-index:1;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:18px;letter-spacing:.22em;
+  color:var(--ink);opacity:.7;pointer-events:none;
+}
+@media (min-width:1024px){
+  .about-vert{display:block}
+}
+.about-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.about-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.about-kicker{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  filter:drop-shadow(4px 4px 0 var(--ink));
+  padding:6px 12px;font-weight:700;font-size:12px;letter-spacing:.25em;
+}
+.about-kicker .jp{color:var(--leaf)}
+.about-page{
+  flex:none;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:5px 10px;font-weight:700;font-size:12px;letter-spacing:.15em;
+}
+.about-page i{display:inline-block;width:8px;height:8px;background:var(--leaf);margin-right:7px;font-style:normal}
+.about-title{
+  font-family:'Bangers','Anton',sans-serif;
+  font-size:clamp(46px,9vw,78px);line-height:.95;letter-spacing:.03em;margin-top:18px;
+}
+.about-title .jp{color:var(--leaf);font-size:.58em}
+.about-orn{display:flex;align-items:center;gap:12px;margin-top:12px}
+.about-orn::before,.about-orn::after{content:"";flex:1;height:3px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.about-orn span{color:var(--ink);font-size:14px;letter-spacing:.3em}
+.about-orn span b{color:var(--leaf);font-weight:400}
+/* opening narration — manga caption box, leaf top line (About accent) */
+.about-narr{
+  position:relative;
+  margin-top:26px;max-width:640px;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-top:6px solid var(--leaf);box-shadow:var(--shadow);
+  outline:1px solid var(--ink);outline-offset:4px;
+  padding:16px 18px;transform:rotate(.5deg);
+}
+.about-narr::before{
+  content:"語り";position:absolute;left:-13px;top:12px;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:11px;letter-spacing:.1em;
+  background:var(--ink);color:var(--paper);padding:6px 3px;
+}
+.about-narr::after{
+  content:"";position:absolute;top:0;right:0;width:0;height:0;
+  border-style:solid;border-width:0 22px 22px 0;
+  border-color:transparent var(--ink) transparent transparent;
+}
+.about-narr p{
+  font-family:'Comic Neue','Patrick Hand',cursive;
+  font-size:clamp(17px,2.6vw,21px);line-height:1.45;font-weight:700;
+}
+/* tilted stacked panels — cascade in on scroll */
+.about-panels{margin-top:48px;display:grid;gap:4px}
+.about-reveal{
+  width:100%;max-width:640px;
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .about-reveal{opacity:0;transform:translateY(26px)}
+html.js .about-reveal.in-view{opacity:1;transform:none}
+.about-reveal:nth-child(1){justify-self:start}
+.about-reveal:nth-child(2){justify-self:end;margin-top:-12px}
+.about-reveal:nth-child(3){justify-self:start;margin-top:-12px}
+.about-panel{
+  position:relative;
+  background:#fff;border:3px solid var(--ink);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  filter:drop-shadow(5px 5px 0 var(--ink));
+  padding:22px 22px 18px;
+}
+.about-panel::after{
+  content:"";position:absolute;bottom:0;right:0;width:56px;height:56px;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);
+  background-size:9px 9px;opacity:.12;
+}
+.about-panel.p1{transform:rotate(-1.1deg)}
+.about-panel.p2{transform:rotate(.8deg)}
+.about-panel.p3{transform:rotate(-.6deg)}
+.about-panel-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--leaf);color:var(--paper);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+  transform:rotate(1.5deg);
+}
+.about-panel-jp{font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--leaf)}
+.about-panel h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(26px,4.5vw,32px);
+  letter-spacing:.03em;margin-top:4px;
+}
+.about-panel>p{font-size:15px;line-height:1.6;color:#333;margin-top:8px}
+.about-route{list-style:none;margin-top:12px;display:grid;gap:10px}
+.about-route li{
+  position:relative;padding-left:22px;
+  font-size:15px;line-height:1.55;color:#333;
+  border-left:2px dashed var(--leaf);
+}
+.about-route li::before{
+  content:"◆";position:absolute;left:-7px;top:2px;
+  font-size:10px;color:var(--leaf);
+}
+.about-route b{color:var(--ink)}
+.about-next{
+  margin-top:14px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;font-weight:700;
+  color:var(--leaf);
+}
+.about-next-ch{
+  margin-top:56px;text-align:center;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;letter-spacing:.06em;
+}
+.about-next-ch::before{content:"◆ ";color:var(--leaf)}
+.about-next-ch .jp{font-size:16px}
+
+/* ============ FOOTER ============ */
+.foot{
+  position:relative;
+  background:var(--ink);color:var(--paper);
+  padding:44px 24px 30px;text-align:center;
+  font-size:13px;line-height:1.9;
+}
+.foot::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:16px;
+  background-image:radial-gradient(rgba(255,253,248,.55) 1.1px,transparent 1.2px);
+  background-size:10px 10px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent);
+  mask-image:linear-gradient(to bottom,#000,transparent);
+}
+.foot-tbc{
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;
+  letter-spacing:.12em;margin-top:8px;
+}
+.foot-tbc::before{content:"◆ ";color:var(--verm)}
+.foot-tbc .jp{font-size:16px}
+.foot-music{opacity:.75}
+
+/* ============ SMALL SCREENS ============ */
+@media (max-width:480px){
+  .start-sfx{display:none}
+  .start-sfx2{display:none}
+  .start-burst{opacity:.2}
+  .hero-vert{display:none}
+  .hero-vert-l{display:none}
+  .hero-burst{opacity:.16}
+  .hero-sfx{font-size:44px;top:9%}
+  .hero-speedlines{width:200px;height:140px;opacity:.7}
+  .hero-tagline{transform:rotate(-.4deg)}
+  .hero-head{padding:18px 16px 0}
+  .hero-inner{padding:20px 16px 48px}
+  .page-frame{inset:9px}
+  #about{padding:56px 16px 72px}
+  .about-kicker{font-size:11px;letter-spacing:.18em}
+  .about-narr{transform:rotate(.3deg)}
+  .about-panel.p1{transform:rotate(-.7deg)}
+  .about-panel.p2{transform:rotate(.6deg)}
+  .about-panel.p3{transform:rotate(-.5deg)}
+  .about-reveal:nth-child(2),.about-reveal:nth-child(3){margin-top:-8px}
+}
+
+/* ============ REDUCED MOTION — all motion off ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .bg-anim{animation:none}
+  #startBtn{animation:none}
+  .leaf{display:none}
+}
+</style>
+<noscript><style>#start{display:none!important}#main{display:block!important}</style></noscript>
+</head>
+<body>
+
+<!-- page-turn overlay: ink fade + SFX -->
+<div id="pageTurn" aria-hidden="true"><span class="pt-sfx">バチッ</span></div>
+
+<!-- ============ 00 START — Storm title screen ============ -->
+<section id="start" aria-label="Welcome screen">
+  <div class="bg-scroll" aria-hidden="true"><div class="bg-mouse"><div class="bg-anim start-bg"></div></div></div>
+  <div class="leaves" data-leaves aria-hidden="true"></div>
+  <div class="start-shade" aria-hidden="true"></div>
+  <svg class="start-burst" viewBox="0 0 800 600" aria-hidden="true"><g stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round"><line x1="490" y1="300" x2="830" y2="300"/><line x1="487" y1="323" x2="699" y2="380"/><line x1="478" y1="345" x2="772" y2="515"/><line x1="464" y1="364" x2="619" y2="519"/><line x1="445" y1="378" x2="615" y2="672"/><line x1="423" y1="387" x2="480" y2="599"/><line x1="400" y1="390" x2="400" y2="730"/><line x1="377" y1="387" x2="320" y2="599"/><line x1="355" y1="378" x2="185" y2="672"/><line x1="336" y1="364" x2="181" y2="519"/><line x1="322" y1="345" x2="28" y2="515"/><line x1="313" y1="323" x2="101" y2="380"/><line x1="310" y1="300" x2="-30" y2="300"/><line x1="313" y1="277" x2="101" y2="220"/><line x1="322" y1="255" x2="28" y2="85"/><line x1="336" y1="236" x2="181" y2="81"/><line x1="355" y1="222" x2="185" y2="-72"/><line x1="377" y1="213" x2="320" y2="1"/><line x1="400" y1="210" x2="400" y2="-130"/><line x1="423" y1="213" x2="480" y2="1"/><line x1="445" y1="222" x2="615" y2="-72"/><line x1="464" y1="236" x2="619" y2="81"/><line x1="478" y1="255" x2="772" y2="85"/><line x1="487" y1="277" x2="699" y2="220"/></g></svg>
+  <div class="start-halftone" aria-hidden="true"></div>
+  <span class="sfx start-sfx" aria-hidden="true">ドン</span>
+  <span class="sfx start-sfx2" aria-hidden="true">ザッ</span>
+  <div class="page-frame" aria-hidden="true"></div>
+  <p class="start-vert" lang="ja" aria-hidden="true">序章</p>
+  <div class="start-tone tl" aria-hidden="true"></div>
+  <div class="start-tone br" aria-hidden="true"></div>
+  <div class="start-tone tr" aria-hidden="true"></div>
+  <svg class="start-maple m1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 L13.8 7 L19.5 4.5 L16.5 10 L22 11.5 L16 13.5 L18 19.5 L12.8 16 L12 22 L11.2 16 L6 19.5 L8 13.5 L2 11.5 L7.5 10 L4.5 4.5 L10.2 7 Z" fill="#a63a2a"/></svg>
+  <svg class="start-maple m2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 L13.8 7 L19.5 4.5 L16.5 10 L22 11.5 L16 13.5 L18 19.5 L12.8 16 L12 22 L11.2 16 L6 19.5 L8 13.5 L2 11.5 L7.5 10 L4.5 4.5 L10.2 7 Z" fill="#fffdf8"/></svg>
+  <div class="start-inner">
+    <p class="start-kicker">Manga Portfolio — Vol. 3</p>
+    <h1 class="start-title">RYAN FAHRI<br>ATANTO</h1>
+    <svg class="start-brush" viewBox="0 0 132 18" aria-hidden="true"><path d="M2 8 C 24 2, 56 2, 82 5 C 102 7, 120 7, 130 6 C 122 10, 104 13, 78 15 C 50 16, 20 14, 2 11 Z" fill="#fffdf8"/><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="#a63a2a" transform="translate(112,1) scale(0.5)"/></svg>
+    <p><span class="start-role">NETWORK OPERATION ENGINEER</span></p>
+    <p class="start-jp" lang="ja">ライアン・ファーリ・アタント</p>
+    <button id="startBtn" type="button">▶ PRESS START</button>
+    <p class="start-hint">Click / tap / Enter to begin</p>
+  </div>
+  <p class="start-foot"><span class="start-prologue">PROLOGUE <span class="jp" lang="ja">第零話</span></span><span class="start-copy">© 2026 RYAN FAHRI ATANTO — READ FROM THE COVER</span></p>
+</section>
+
+<!-- ============ 01 HERO — 表紙 (Cover) + Contents ============ -->
+<main id="main">
+  <section id="hero" aria-label="Cover">
+    <div class="bg-scroll" aria-hidden="true"><div class="bg-mouse"><div class="bg-anim hero-bg"></div></div></div>
+    <div class="leaves" data-leaves aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-halftone" aria-hidden="true"></div>
+    <div class="hero-halftone-b" aria-hidden="true"></div>
+    <svg class="hero-burst" viewBox="0 0 800 440" aria-hidden="true"><g stroke="#171513" stroke-width="3" stroke-linecap="round"><line x1="700" y1="220" x2="540" y2="819"/><line x1="700" y1="220" x2="470" y2="618"/><line x1="700" y1="220" x2="262" y2="658"/><line x1="700" y1="220" x2="302" y2="450"/><line x1="700" y1="220" x2="101" y2="380"/><line x1="700" y1="220" x2="240" y2="220"/><line x1="700" y1="220" x2="101" y2="60"/><line x1="700" y1="220" x2="302" y2="-10"/><line x1="700" y1="220" x2="262" y2="-218"/><line x1="700" y1="220" x2="470" y2="-178"/><line x1="700" y1="220" x2="540" y2="-379"/></g></svg>
+    <svg class="hero-speedlines" viewBox="0 0 320 220" aria-hidden="true">
+      <g stroke="#171513" stroke-width="3" stroke-linecap="round" opacity=".35">
+        <line x1="320" y1="0" x2="180" y2="30"/>
+        <line x1="320" y1="0" x2="230" y2="12"/>
+        <line x1="320" y1="0" x2="130" y2="70"/>
+        <line x1="320" y1="0" x2="150" y2="105"/>
+        <line x1="320" y1="0" x2="95" y2="120"/>
+        <line x1="320" y1="0" x2="70" y2="175"/>
+        <line x1="320" y1="0" x2="55" y2="215"/>
+      </g>
+    </svg>
+    <span class="sfx hero-sfx" aria-hidden="true">ドン！</span>
+    <p class="hero-vert" lang="ja" aria-hidden="true">表紙</p>
+    <p class="hero-vert-l" lang="ja" aria-hidden="true">第一巻</p>
+    <div class="page-frame" aria-hidden="true"></div>
+
+    <div class="hero-head">
+      <p class="hero-kicker"><span class="jp" lang="ja">表紙</span> — COVER · FIRST PAGE</p>
+      <p class="hero-page"><i aria-hidden="true"></i>P. 001</p>
+    </div>
+
+    <div class="hero-inner">
+      <h2 class="hero-title">RYAN FAHRI<br>ATANTO</h2>
+      <p><span class="hero-role">NETWORK OPERATION ENGINEER</span></p>
+      <div class="hero-tagline">
+        <p>“From Klaten, keeping the world connected — one page at a time.”</p>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#daftar-isi">OPEN THE BOOK ↓</a>
+        <span class="hero-note">It all starts from the cover!</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar-isi" aria-label="Contents">
+    <svg class="torn-svg" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 L0,14 L45,8 L95,18 L140,6 L190,16 L235,8 L290,20 L340,10 L395,16 L450,6 L505,18 L560,10 L615,20 L670,8 L725,16 L780,6 L835,18 L890,10 L945,20 L1000,8 L1055,16 L1110,6 L1160,18 L1200,10 L1200,26 Z" fill="#fffdf8"/>
+    </svg>
+    <div class="toc-inner">
+      <h2 class="toc-title">CONTENTS <span class="jp" lang="ja">目次</span></h2>
+      <div class="toc-orn" aria-hidden="true"><span>◆ <b>◆</b> ◆</span></div>
+      <p class="toc-sub">Six pages, one story — read from the cover to the back cover.</p>
+      <ol class="toc-list">
+        <li>
+          <span class="toc-no">01</span>
+          <span class="toc-jp" lang="ja">表紙</span>
+          <span class="toc-name">Cover <span class="toc-here">YOU ARE HERE</span></span>
+          <span class="toc-desc">The first page. A world of ink, a village in the valley, and drifting red leaves.</span>
+        </li>
+        <li>
+          <span class="toc-no">02</span>
+          <span class="toc-jp" lang="ja">第一話</span>
+          <span class="toc-name">About <span class="toc-here">NOW OPEN</span></span>
+          <span class="toc-desc"><em>“Every chapter has its own beginning. This one starts in Klaten — a small town, big dreams, and a journey written one page at a time.”</em></span>
+        </li>
+        <li>
+          <span class="toc-no">03</span>
+          <span class="toc-jp" lang="ja">第二話</span>
+          <span class="toc-name">Skills</span>
+          <span class="toc-desc">One dense page of small panels, mixed freely.</span>
+        </li>
+        <li>
+          <span class="toc-no">04</span>
+          <span class="toc-jp" lang="ja">第三話</span>
+          <span class="toc-name">Experience</span>
+          <span class="toc-desc">Open world — scroll, and the camera walks past the locations.</span>
+        </li>
+        <li>
+          <span class="toc-no">05</span>
+          <span class="toc-jp" lang="ja">第四話</span>
+          <span class="toc-name">Education</span>
+          <span class="toc-desc">A zig-zag timeline of panel frames.</span>
+        </li>
+        <li>
+          <span class="toc-no">06</span>
+          <span class="toc-jp" lang="ja">裏表紙</span>
+          <span class="toc-name">Contact</span>
+          <span class="toc-desc"><em>“The next page is written together — reach out to me.”</em></span>
+        </li>
+      </ol>
+      <p class="toc-note">Chapter 1 — About is open now; Chapters 3–6 follow next.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 ABOUT — 第一話 (Chapter 1) ============ -->
+  <section id="about" aria-label="About — Chapter 1">
+    <div class="about-tone tr" aria-hidden="true"></div>
+    <div class="about-tone bl" aria-hidden="true"></div>
+    <p class="about-vert" lang="ja" aria-hidden="true">第一話</p>
+    <div class="about-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">第一話</span> — CHAPTER 1 · ABOUT</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 002</p>
+      </div>
+      <h2 class="about-title">ABOUT <span class="jp" lang="ja">第一話</span></h2>
+      <div class="about-orn" aria-hidden="true"><span>◆ <b>◆</b> ◆</span></div>
+
+      <div class="about-narr">
+        <p>“Every chapter has its own beginning. This one starts in Klaten — a small town, big dreams, and a journey written one page at a time.”</p>
+      </div>
+
+      <div class="about-panels">
+        <article class="about-reveal" style="--d:.0s">
+          <div class="about-panel p1">
+            <span class="about-panel-no">01</span>
+            <p class="about-panel-jp" lang="ja">始まり</p>
+            <h3>THE BEGINNING</h3>
+            <p>Ryan Fahri Atanto — from Klaten, a small town with big dreams. This is where the story starts: one page, one chapter at a time.</p>
+          </div>
+        </article>
+        <article class="about-reveal" style="--d:.15s">
+          <div class="about-panel p2">
+            <span class="about-panel-no">02</span>
+            <p class="about-panel-jp" lang="ja">役割</p>
+            <h3>THE ROLE</h3>
+            <p>Network Operation Engineer — keeping the world connected. Right now at PT Supra Primatama Nusantara (Biznet), on the job since March 2025.</p>
+          </div>
+        </article>
+        <article class="about-reveal" style="--d:.3s">
+          <div class="about-panel p3">
+            <span class="about-panel-no">03</span>
+            <p class="about-panel-jp" lang="ja">旅</p>
+            <h3>THE JOURNEY</h3>
+            <p>Three roles since 2021 — one road, three stops:</p>
+            <ul class="about-route">
+              <li><b>2021–2024</b> Network Engineer — BOOMBAS CARLO MEDIANET</li>
+              <li><b>2024–2025</b> Housekeeping Public Area — Griya Persada Convention Hotel &amp; Resort</li>
+              <li><b>2025–now</b> Network Operation Engineer — Biznet</li>
+            </ul>
+            <p class="about-next">The full story is told in Chapter 3 — Experience. <span class="jp" lang="ja">第三話</span></p>
+          </div>
+        </article>
+      </div>
+
+      <p class="about-next-ch">CONTINUED IN CHAPTER 2 — SKILLS <span class="jp" lang="ja">第二話</span></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>© 2026 Ryan Fahri Atanto — Manga Portfolio v3 · Cover</p>
+    <p class="foot-music">Music: “Haruka Kanata” — Asian Kung-Fu Generation</p>
+    <p class="foot-tbc">TO BE CONTINUED <span class="jp" lang="ja">つづく</span></p>
+  </footer>
+</main>
+
+<audio id="bgm" src="./assets/audio/haruka-kanata.mp3" loop preload="auto"></audio>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var smallScreen = window.matchMedia('(max-width: 768px)').matches;
+  var bgm = document.getElementById('bgm');
+  var start = document.getElementById('start');
+  var startBtn = document.getElementById('startBtn');
+  var turn = document.getElementById('pageTurn');
+  var hero = document.getElementById('hero');
+  var musicStarted = false;
+  var fadeTimer = null;
+
+  /* ---------- music: starts on the first gesture (PRESS START),
+     fades in to 0.35, loops. No visible control by design. ---------- */
+  function fadeIn() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    bgm.volume = 0;
+    fadeTimer = setInterval(function () {
+      var v = bgm.volume + 0.05;
+      if (v >= 0.35) { v = 0.35; clearInterval(fadeTimer); fadeTimer = null; }
+      bgm.volume = v;
+    }, 100);
+  }
+  function startMusic() {
+    if (musicStarted) { return; }
+    if (reduceMotion) { return; }
+    musicStarted = true;
+    var p = bgm.play();
+    if (p && p.catch) {
+      p.catch(function () { musicStarted = false; });
+    }
+    fadeIn();
+  }
+  function firstGesture() { startMusic(); }
+  document.addEventListener('pointerdown', firstGesture);
+  document.addEventListener('keydown', firstGesture);
+
+  /* ---------- enter: blur fades out slowly, then page turn (ink fade + SFX) ---------- */
+  function enter() {
+    if (document.body.classList.contains('entered')) { return; }
+    startMusic();
+    if (reduceMotion) {
+      document.body.classList.add('entered');
+      window.scrollTo(0, 0);
+      hero.setAttribute('tabindex', '-1');
+      hero.focus({ preventScroll: true });
+      return;
+    }
+    document.body.classList.add('unblur');
+    setTimeout(function () {
+      turn.classList.add('on');
+      setTimeout(function () {
+        document.body.classList.add('entered');
+        window.scrollTo(0, 0);
+        hero.setAttribute('tabindex', '-1');
+        hero.focus({ preventScroll: true });
+        setTimeout(function () { turn.classList.remove('on'); }, 80);
+      }, 420);
+    }, 1200);
+  }
+  startBtn.addEventListener('click', enter);
+  start.addEventListener('click', function () { enter(); });
+
+  /* ---------- falling leaves: ink-drawn maple + cherry petals,
+     same palette as the artwork (ink / muted vermilion / paper),
+     varied size + opacity for depth, drifting behind the text. ---------- */
+  var MAPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="FILL" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var PETAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C14.5 6.5 19.5 8 19.5 13 C19.5 17.5 16 21 12 21.5 C8 21 4.5 17.5 4.5 13 C4.5 8 9.5 6.5 12 2.5 Z" fill="FILL" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var FILLS = ['#a63a2a', '#a63a2a', '#171513', '#fffdf8'];
+  function makeLeaves(container) {
+    var count = smallScreen ? 7 : 12;
+    for (var i = 0; i < count; i++) {
+      var leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      var size = 12 + Math.round(Math.random() * 14); /* 12–26px */
+      var fill = FILLS[Math.floor(Math.random() * FILLS.length)];
+      var shape = Math.random() < 0.55 ? MAPLE : PETAL;
+      leaf.style.setProperty('--x', (Math.random() * 96).toFixed(1) + '%');
+      leaf.style.setProperty('--s', size + 'px');
+      leaf.style.setProperty('--o', (0.35 + Math.random() * 0.45).toFixed(2));
+      leaf.style.setProperty('--dur', (18 + Math.random() * 14).toFixed(1) + 's');
+      leaf.style.setProperty('--delay', (-Math.random() * 30).toFixed(1) + 's');
+      leaf.style.setProperty('--sway', (20 + Math.round(Math.random() * 30)) + 'px');
+      leaf.innerHTML = shape.replace('FILL', fill);
+      container.appendChild(leaf);
+    }
+  }
+  if (!reduceMotion) {
+    var leafBoxes = document.querySelectorAll('[data-leaves]');
+    for (var li = 0; li < leafBoxes.length; li++) { makeLeaves(leafBoxes[li]); }
+  }
+
+  /* ---------- parallax: mouse (fine pointers) + scroll.
+     Layers move at different speeds for scene depth;
+     the text itself never moves, so it stays readable. ---------- */
+  var px = { x: 0, y: 0, tx: 0, ty: 0 };
+  var rafId = null;
+  function applyParallax() {
+    px.x += (px.tx - px.x) * 0.08;
+    px.y += (px.ty - px.y) * 0.08;
+    if (Math.abs(px.tx - px.x) < 0.001 && Math.abs(px.ty - px.y) < 0.001) {
+      rafId = null;
+      return;
+    }
+    start.style.setProperty('--mx', px.x.toFixed(3));
+    start.style.setProperty('--my', px.y.toFixed(3));
+    hero.style.setProperty('--mx', px.x.toFixed(3));
+    hero.style.setProperty('--my', px.y.toFixed(3));
+    rafId = requestAnimationFrame(applyParallax);
+  }
+  function onPointerMove(e) {
+    px.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    px.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    if (!rafId) { rafId = requestAnimationFrame(applyParallax); }
+  }
+  function onScroll() {
+    var y = window.scrollY || 0;
+    var h = hero.offsetHeight || 1;
+    var sy = y < h ? -Math.min(70, y * 0.15) : -70;
+    hero.style.setProperty('--sy', sy.toFixed(1));
+  }
+  if (!reduceMotion) {
+    if (finePointer) {
+      document.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- About: panels cascade in on scroll (IntersectionObserver) ---------- */
+  var aboutPanels = document.querySelectorAll('.about-reveal');
+  function showAboutPanels() {
+    for (var ai = 0; ai < aboutPanels.length; ai++) { aboutPanels[ai].classList.add('in-view'); }
+  }
+  if (aboutPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showAboutPanels();
+    } else {
+      var aboutIO = new IntersectionObserver(function (entries) {
+        for (var ei = 0; ei < entries.length; ei++) {
+          if (entries[ei].isIntersecting) {
+            entries[ei].target.classList.add('in-view');
+            aboutIO.unobserve(entries[ei].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var aj = 0; aj < aboutPanels.length; aj++) { aboutIO.observe(aboutPanels[aj]); }
+    }
+  }
+})();
+</script>
+</body>
+</html>
