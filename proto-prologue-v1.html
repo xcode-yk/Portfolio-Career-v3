@@ -1,0 +1,2737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan Fahri Atanto — Manga Portfolio v3 | 表紙</title>
+<meta name="description" content="Ryan Fahri Atanto's manga portfolio — Network Operation Engineer from Klaten. Read like a manga: cover, chapter by chapter.">
+<link rel="icon" href="./assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Anton&family=Dela+Gothic+One&family=Comic+Neue:wght@400;700&family=Patrick+Hand&family=Rubik:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS — B/W first, muted yellow / orange / red accents only ============ */
+:root{
+  --paper:#fffdf8;
+  --ink:#171513;
+  --verm:#a63a2a; /* muted, faded torii red — small accents only */
+  --yel:#d9a62e; /* muted yellow — accent, one colour per panel max */
+  --org:#c96a2e; /* muted orange — accent, one colour per panel max */
+  --border:3px solid var(--ink);
+  --shadow:6px 6px 0 var(--ink);
+  --burst:polygon(50% 0,61% 18%,80% 8%,76% 30%,96% 32%,84% 50%,96% 68%,76% 70%,80% 92%,61% 82%,50% 100%,39% 82%,20% 92%,24% 70%,4% 68%,16% 50%,4% 32%,24% 30%,20% 8%,39% 18%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+img{max-width:100%}
+button{font-family:inherit}
+.jp{font-family:'Dela Gothic One','Bangers',sans-serif}
+a{color:inherit}
+
+/* ============ SHARED — manga page furniture ============ */
+.page-frame{
+  position:absolute;inset:12px;z-index:3;pointer-events:none;
+  border:2px solid rgba(255,253,248,.55);
+  outline:1px solid rgba(23,21,19,.35);outline-offset:5px;
+  /* manuscript crop marks at the 4 corners */
+  background-image:
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(90deg,rgba(255,253,248,.9),rgba(255,253,248,.9)),
+    linear-gradient(180deg,rgba(255,253,248,.9),rgba(255,253,248,.9));
+  background-size:18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px,18px 2px,2px 18px;
+  background-position:left 0 top 0,left 0 top 0,right 0 top 0,right 0 top 0,left 0 bottom 0,left 0 bottom 0,right 0 bottom 0,right 0 bottom 0;
+  background-repeat:no-repeat;
+}
+/* registration mark, top centre of the frame */
+.page-frame::before{
+  content:"";position:absolute;top:-9px;left:50%;margin-left:-8px;
+  width:16px;height:16px;border:2px solid rgba(255,253,248,.9);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,253,248,.9) 2px,transparent 2.5px);
+}
+/* page diamond, bottom centre of the frame */
+.page-frame::after{
+  content:"";position:absolute;bottom:-7px;left:50%;margin-left:-6px;
+  width:12px;height:12px;background:var(--verm);
+  border:2px solid var(--paper);
+  transform:rotate(45deg);
+}
+.leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.leaf{
+  position:absolute;top:-8%;left:var(--x);width:var(--s);height:var(--s);
+  opacity:var(--o);
+  animation:leafFall var(--dur) linear var(--delay) infinite;
+  will-change:transform;
+}
+.leaf svg{display:block;width:100%;height:100%;animation:leafFlutter 2.6s ease-in-out infinite alternate}
+@keyframes leafFall{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg)}
+  25%{transform:translate3d(var(--sway),26vh,0) rotate(100deg)}
+  50%{transform:translate3d(calc(var(--sway) * -1),52vh,0) rotate(190deg)}
+  75%{transform:translate3d(var(--sway),78vh,0) rotate(280deg)}
+  100%{transform:translate3d(0,108vh,0) rotate(350deg)}
+}
+@keyframes leafFlutter{
+  from{transform:rotate(-14deg) scaleY(1)}
+  to{transform:rotate(14deg) scaleY(.82)}
+}
+.bg-scroll{position:absolute;inset:0;overflow:hidden;transform:translate3d(0,calc(var(--sy,0)*1px),0)}
+.bg-mouse{position:absolute;inset:-4%;transform:translate3d(calc(var(--mx,0)*8px),calc(var(--my,0)*6px),0)}
+.bg-anim{position:absolute;inset:0;animation:kenburns 34s ease-in-out infinite alternate}
+@keyframes kenburns{
+  from{transform:scale(1.02) translate(0,0)}
+  to{transform:scale(1.12) translate(-1.5%,-1%)}
+}
+.sfx{
+  font-family:'Dela Gothic One',sans-serif;
+  color:var(--verm);
+  text-shadow:3px 3px 0 #fff,6px 6px 0 var(--ink);
+}
+/* ink impact burst behind an SFX — classic manga impact frame (Hero only;
+   Start's ドン is small and burst-free) */
+.hero-sfx::before{
+  content:"";position:absolute;inset:-34px -44px;z-index:-1;
+  background:var(--ink);clip-path:var(--burst);opacity:.9;
+}
+/* concentration lines (集中線) behind the big titles */
+.start-burst{
+  position:absolute;left:50%;top:31%;z-index:1;pointer-events:none;
+  width:min(720px,94vw);aspect-ratio:800/600;
+  transform:translate(calc(-50% + var(--mx,0)*10px),calc(-50% + var(--my,0)*8px));
+  opacity:.28;
+  /* lines fade toward the edges instead of hard-cutting at the frame */
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%);
+  mask-image:radial-gradient(ellipse at center,#000 28%,transparent 72%);
+}
+/* halftone gradient strips fading up from the page bottom */
+.start-halftone{
+  position:absolute;left:0;right:0;bottom:0;height:90px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,253,248,.9) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.2;
+  -webkit-mask-image:linear-gradient(to top,#000 25%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 25%,transparent 90%);
+}
+.hero-halftone-b{
+  position:absolute;left:0;right:0;bottom:0;height:110px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.14;
+  -webkit-mask-image:linear-gradient(to top,#000 30%,transparent 90%);
+  mask-image:linear-gradient(to top,#000 30%,transparent 90%);
+}
+
+/* ============ 00 START — Storm title screen ============ */
+#start{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  color:#fff;overflow:hidden;
+}
+body.entered #start{display:none}
+.start-bg{background:url('./assets/img/sampul-flow-16x9.jpg') center/cover no-repeat;filter:blur(14px) saturate(.92);transition:filter 1.2s ease}
+body.unblur .start-bg{filter:blur(0) saturate(1)}
+.start-shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(23,21,19,.55),rgba(23,21,19,.30) 45%,rgba(23,21,19,.68));
+}
+#start .leaves{transform:translate3d(calc(var(--mx,0)*14px),calc(var(--my,0)*10px),0)}
+.start-inner{position:relative;z-index:2;padding:24px;max-width:920px;width:100%}
+.start-kicker{
+  font-weight:700;font-size:12px;letter-spacing:.35em;text-transform:uppercase;
+  opacity:.9;
+}
+.start-kicker::before,.start-kicker::after{
+  content:"◆";color:var(--verm);font-size:9px;margin:0 10px;vertical-align:2px;
+}
+.start-title{
+  font-family:'Bangers','Anton','Arial Black',sans-serif;
+  font-size:clamp(48px,12vw,112px);line-height:.94;letter-spacing:.02em;
+  color:#fff;margin-top:16px;
+  text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),10px 10px 0 rgba(0,0,0,.35);
+}
+/* ink brush sweep under the title — replaces the old diamond + red-white strip */
+.start-brush{
+  display:block;width:132px;height:18px;margin:20px auto 0;
+  opacity:.95;
+}
+.start-role{
+  margin-top:18px;display:inline-block;background:var(--ink);color:var(--paper);
+  padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.3em;
+}
+/* slanted manga label — diagonal-cut ends, vermilion marker */
+.start-role,.hero-role{
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+}
+.start-role::before,.hero-role::before{
+  content:"◆";color:var(--verm);margin-right:9px;font-size:.85em;
+}
+.start-jp{font-family:'Dela Gothic One',sans-serif;font-size:15px;opacity:.9;margin-top:12px;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+#startBtn{
+  display:block;margin:28px auto 0;
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(16px,3.2vw,22px);letter-spacing:.18em;
+  color:var(--paper);background:none;border:0;box-shadow:none;
+  padding:6px 10px;cursor:pointer;
+  text-shadow:2px 2px 0 rgba(0,0,0,.65);
+  animation:blink 1.2s steps(2,start) infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
+#startBtn:hover{letter-spacing:.22em}
+#startBtn:active{opacity:.7}
+#startBtn:focus-visible{outline:3px solid var(--verm);outline-offset:3px}
+.start-hint{margin-top:16px;font-size:13px;opacity:.9;text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+.start-foot{
+  position:absolute;bottom:16px;left:0;right:0;z-index:2;
+  font-size:8.5px;letter-spacing:.1em;opacity:.65;text-align:center;padding:0 16px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+}
+.start-prologue{font-size:9px;letter-spacing:.22em;opacity:.9}
+.start-prologue::before{content:"◆";color:var(--verm);margin-right:7px;font-size:7px}
+.start-prologue .jp{font-size:9px}
+.start-sfx{
+  position:absolute;top:14%;right:7%;z-index:2;
+  font-size:clamp(20px,3vw,28px);
+  text-shadow:1px 1px 0 #fff,2px 2px 0 var(--ink);
+  transform:rotate(6deg) translate(calc(var(--mx,0)*20px),calc(var(--my,0)*14px));
+  opacity:.95;
+}
+.start-sfx2{
+  position:absolute;bottom:15%;left:5%;z-index:2;
+  font-size:clamp(28px,4.5vw,46px);
+  transform:rotate(-8deg);
+  opacity:.9;
+}
+/* vertical chapter marker on the Start frame's left edge */
+.start-vert{
+  position:absolute;top:50%;left:20px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:14px;letter-spacing:.25em;
+  color:rgba(255,253,248,.85);text-shadow:1px 1px 0 rgba(0,0,0,.55);
+  transform:translateY(-50%);
+  pointer-events:none;
+}
+/* halftone corner tones — manga screentone at the frame corners */
+.start-tone{
+  position:absolute;width:110px;height:110px;z-index:1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,253,248,.9) 1.2px,transparent 1.3px);
+  background-size:11px 11px;opacity:.16;
+}
+.start-tone.tl{top:22px;left:22px;
+  -webkit-mask-image:linear-gradient(135deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(135deg,#000 20%,transparent 75%);
+}
+.start-tone.br{bottom:22px;right:22px;
+  -webkit-mask-image:linear-gradient(315deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(315deg,#000 20%,transparent 75%);
+}
+.start-tone.tr{top:22px;right:22px;
+  -webkit-mask-image:linear-gradient(225deg,#000 20%,transparent 75%);
+  mask-image:linear-gradient(225deg,#000 20%,transparent 75%);
+}
+/* small maple leaves scattered on the top-right corner tone */
+.start-maple{position:absolute;z-index:2;pointer-events:none}
+.start-maple.m1{top:36px;right:44px;width:18px;transform:rotate(18deg)}
+.start-maple.m2{top:62px;right:28px;width:13px;transform:rotate(-24deg)}
+
+/* ============ PAGE TURN overlay (ink fade + SFX) ============ */
+#pageTurn{
+  position:fixed;inset:0;z-index:100;
+  background:var(--ink);
+  background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.3px);
+  background-size:14px 14px;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+#pageTurn.on{opacity:1;pointer-events:auto}
+#pageTurn .pt-sfx{
+  font-family:'Dela Gothic One',sans-serif;
+  font-size:clamp(64px,14vw,140px);color:var(--paper);
+  transform:rotate(-6deg);opacity:0;transition:opacity .2s ease;
+}
+#pageTurn.on .pt-sfx{opacity:1}
+
+/* ============ TIKET 3 — CHAPTER CARD transition (Kartu judul chapter) ============
+   Full-screen manga title card: slams in, holds, then splits open to reveal
+   the next section. Data (JP marker / title / page) comes from the section's
+   data-* attributes, so future sections need no JS change. */
+#chapterCard{
+  position:fixed;inset:0;z-index:120;pointer-events:none;visibility:hidden;
+  background:var(--ink);
+}
+#chapterCard.playing{visibility:visible;pointer-events:auto}
+.cc-half{
+  position:absolute;left:0;right:0;height:50.5%;z-index:1;
+  background-color:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.10) 1px,transparent 1.2px);
+  background-size:12px 12px;
+  transition:transform .35s cubic-bezier(.7,0,.8,1);
+}
+.cc-half.cc-top{top:0;border:3px solid var(--ink);border-bottom:none}
+.cc-half.cc-bottom{bottom:0;border:3px solid var(--ink);border-top:none}
+#chapterCard.split .cc-half.cc-top{transform:translateY(-102%)}
+#chapterCard.split .cc-half.cc-bottom{transform:translateY(102%)}
+.cc-face{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;color:var(--ink);padding:24px;
+  transition:opacity .3s ease,transform .3s ease;
+}
+#chapterCard.split .cc-face{opacity:0;transform:scale(.96)}
+.cc-jp{
+  font-family:'Dela Gothic One',sans-serif;
+  font-size:clamp(26px,6vw,44px);color:var(--verm,#a63a2a);
+  margin:0 0 6px;
+}
+.cc-title{
+  font-family:'Bangers','Anton',sans-serif;
+  font-size:clamp(56px,13vw,120px);line-height:.95;letter-spacing:.02em;
+  margin:0;
+}
+.cc-rule{display:flex;align-items:center;gap:10px;margin:16px 0 12px}
+.cc-rule i{display:block;width:clamp(48px,12vw,84px);height:3px;background:var(--ink)}
+.cc-rule span{color:var(--verm,#a63a2a);font-size:16px}
+.cc-page{
+  margin:0;font-size:14px;letter-spacing:.32em;text-transform:uppercase;
+  font-family:'Patrick Hand','Comic Neue',cursive;
+}
+/* slam-in: overshoot + tiny shake, then the card holds still */
+@keyframes ccSlam{
+  0%{transform:scale(1.14);opacity:0}
+  55%{transform:scale(.985);opacity:1}
+  75%{transform:scale(1.015)}
+  100%{transform:scale(1)}
+}
+#chapterCard.slam .cc-half,#chapterCard.slam .cc-face{animation:ccSlam .2s ease-out}
+#chapterCard.snap .cc-half,#chapterCard.snap .cc-face{transition:none !important;animation:none !important}
+@media (prefers-reduced-motion:reduce){
+  #chapterCard{display:none}
+}
+
+/* ============ TIKET 4 — CHAPTER NAVBAR ============
+   Fixed top bar, paper + ink, hard shadow (never blurred).
+   Hidden on the Start screen (body not .entered); z-index 90 sits
+   UNDER the chapter card (120) so the card always covers the bar.
+   Links are plain anchors: the existing chapter-card jump handler
+   (Tiket 3) plays the card — nothing is duplicated here. */
+:root{--nav-h:54px}
+#chapnav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  display:none;
+  background:var(--paper);
+  border-bottom:2px solid var(--ink);
+  box-shadow:0 3px 0 var(--ink);
+}
+body.entered #chapnav{display:flex;align-items:stretch;justify-content:center}
+.chapnav-list{
+  list-style:none;
+  display:flex;align-items:stretch;justify-content:center;
+  min-height:var(--nav-h);
+  max-width:1100px;padding:0 8px;
+}
+.chapnav-list a{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;margin:7px 2px;
+  text-decoration:none;color:var(--ink);
+  font-family:'Bangers','Anton',sans-serif;font-size:15px;letter-spacing:.06em;
+  border:2px solid transparent;
+  white-space:nowrap;
+}
+.chapnav-list a .no{display:none}
+.chapnav-list a .jp{font-family:'Dela Gothic One',sans-serif;font-size:13px;color:var(--verm)}
+.chapnav-list a:hover{border-color:var(--ink)}
+.chapnav-list a:focus-visible{outline:3px solid var(--verm);outline-offset:1px}
+.chapnav-list a.active{
+  background:var(--verm);color:var(--paper);
+  border-color:var(--ink);box-shadow:3px 3px 0 var(--ink);
+}
+.chapnav-list a.active .jp{color:var(--paper)}
+#chapnavToggle{display:none}
+.chapnav-now{display:none}
+/* anchor jumps land below the fixed bar; Hero gets top padding instead
+   (its head sits at the very top of the page, so scroll-margin alone
+   cannot clear the bar there) */
+section[data-chapter]{scroll-margin-top:calc(var(--nav-h) + 18px)}
+body.entered #hero{padding-top:var(--nav-h)}
+@media (max-width:1024px){
+  .chapnav-list a .jp{display:none} /* EN only on narrow screens so all 8 links fit */
+}
+@media (max-width:767px){
+  :root{--nav-h:48px}
+  body.entered #chapnav{justify-content:space-between}
+  #chapnavToggle{
+    display:flex;align-items:center;gap:8px;
+    min-height:var(--nav-h);padding:0 14px;
+    background:var(--paper);border:none;border-right:2px solid var(--ink);
+    font-family:'Bangers','Anton',sans-serif;font-size:18px;letter-spacing:.08em;
+    color:var(--ink);cursor:pointer;
+  }
+  #chapnavToggle .jp{font-family:'Dela Gothic One',sans-serif;font-size:15px;color:var(--verm)}
+  #chapnavToggle:focus-visible{outline:3px solid var(--verm);outline-offset:-3px}
+  .chapnav-now{
+    display:flex;align-items:center;gap:6px;
+    padding:0 14px 0 0;
+    font-family:'Bangers','Anton',sans-serif;font-size:15px;letter-spacing:.06em;
+    white-space:nowrap;
+  }
+  .chapnav-now .jp{font-family:'Dela Gothic One',sans-serif;font-size:13px;color:var(--verm)}
+  .chapnav-list{
+    display:none;
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+    box-shadow:0 4px 0 var(--ink);
+    padding:6px 10px 10px;
+    min-height:0;
+  }
+  #chapnav.open .chapnav-list{display:flex}
+  .chapnav-list li{border-bottom:2px solid var(--ink)}
+  .chapnav-list li:last-child{border-bottom:none}
+  .chapnav-list a{margin:0;padding:11px 8px;font-size:17px}
+  .chapnav-list a .jp{display:inline}
+  .chapnav-list a .no{
+    display:inline;
+    font-family:'Patrick Hand','Comic Neue',cursive;font-size:14px;
+    color:var(--verm);
+  }
+  .chapnav-list a.active .no{color:var(--paper)}
+}
+
+/* ============ MAIN (hidden until entering from Start) ============ */
+#main{display:none}
+body.entered #main{display:block}
+
+/* ============ 01 HERO — 表紙 (Cover) — one manga page ============ */
+#hero{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;color:#fff;
+}
+.hero-bg{background:url('./assets/img/sampul-flow-portrait.jpg') center 32%/cover no-repeat}
+@media (min-width:768px){
+  .hero-bg{
+    background-image:url('./assets/img/sampul-flow-16x9.jpg');
+    background-position:center;
+  }
+}
+.hero-shade{
+  position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(23,21,19,.34),rgba(23,21,19,0) 30%,rgba(23,21,19,0) 52%,rgba(23,21,19,.66));
+}
+#hero .leaves{transform:translate3d(calc(var(--mx,0)*7px),calc(var(--my,0)*5px),0);
+  /* leaves fade softly at the top/bottom edges instead of popping in/out,
+     and thin out over the bottom text zone so the title stays readable */
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent)}
+/* Hero drift is slower + subtler than Start's — near-imperceptible, like real clouds */
+#hero .bg-mouse{transform:translate3d(calc(var(--mx,0)*4px),calc(var(--my,0)*3px),0)}
+#hero .bg-anim{animation:kenburnsHero 60s ease-in-out infinite alternate}
+@keyframes kenburnsHero{
+  from{transform:scale(1.03) translate(0,0)}
+  to{transform:scale(1.06) translate(-.6%,-.4%)}
+}
+.hero-halftone{
+  position:absolute;width:220px;height:220px;top:-40px;left:-40px;z-index:1;
+  background-image:radial-gradient(var(--ink) 1.2px,transparent 1.3px);
+  background-size:12px 12px;opacity:.16;transform:rotate(12deg);pointer-events:none;
+}
+.hero-sfx{
+  position:absolute;top:11%;right:4%;z-index:2;
+  font-size:clamp(56px,10vw,110px);
+  transform:rotate(8deg) translate(calc(var(--mx,0)*10px),calc(var(--my,0)*7px));
+}
+.hero-vert{
+  position:absolute;top:38%;right:16px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:22px;letter-spacing:.2em;
+  color:#fff;text-shadow:2px 2px 0 var(--ink);
+}
+.hero-vert-l{
+  position:absolute;top:38%;left:16px;z-index:2;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:18px;letter-spacing:.2em;
+  color:#fff;text-shadow:2px 2px 0 var(--ink);opacity:.85;
+}
+/* tablet: burst ドン！ dikecilkan, teks vertikal diperbesar + digeser masuk supaya tidak terpotong */
+@media (min-width:481px) and (max-width:1180px){
+  .hero-sfx{font-size:clamp(38px,6vw,60px);top:12%;right:5%}
+  .hero-sfx::before{inset:-18px -24px}
+  .hero-vert{font-size:26px;right:28px}
+  .hero-vert-l{font-size:22px;left:28px;top:16%}
+}
+.hero-head{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  padding:22px 24px 0;width:100%;max-width:1280px;margin:0 auto;
+}
+.hero-kicker{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  filter:drop-shadow(4px 4px 0 var(--ink));
+  padding:6px 12px;font-weight:700;font-size:12px;letter-spacing:.25em;
+}
+.hero-kicker .jp{color:var(--verm)}
+.hero-page{
+  flex:none;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:5px 10px;font-weight:700;font-size:12px;letter-spacing:.15em;
+}
+.hero-page i{display:inline-block;width:8px;height:8px;background:var(--verm);margin-right:7px;font-style:normal}
+.hero-inner{
+  position:relative;z-index:2;
+  padding:24px 24px 56px;width:100%;max-width:1280px;margin:0 auto;
+}
+.hero-title{
+  font-family:'Bangers','Anton','Arial Black',sans-serif;
+  font-size:clamp(52px,11vw,118px);line-height:.94;
+  color:#fff;
+  text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),9px 9px 0 rgba(0,0,0,.3);
+}
+.hero-role{
+  display:inline-block;margin-top:16px;background:var(--ink);color:var(--paper);
+  padding:7px 14px;font-weight:700;font-size:12px;letter-spacing:.28em;
+}
+.hero-tagline{
+  position:relative;
+  margin-top:20px;max-width:560px;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);border-top:6px solid var(--verm);box-shadow:var(--shadow);
+  outline:1px solid var(--ink);outline-offset:4px;
+  padding:16px 18px;transform:rotate(-.6deg);
+}
+/* manga caption-box tab — vertical "narration" label on the box edge */
+.hero-tagline::before{
+  content:"語り";position:absolute;left:-13px;top:12px;
+  writing-mode:vertical-rl;
+  font-family:'Dela Gothic One',sans-serif;font-size:11px;letter-spacing:.1em;
+  background:var(--ink);color:var(--paper);padding:6px 3px;
+}
+/* folded corner (dog-ear) */
+.hero-tagline::after{
+  content:"";position:absolute;top:0;right:0;width:0;height:0;
+  border-style:solid;border-width:0 22px 22px 0;
+  border-color:transparent var(--ink) transparent transparent;
+}
+.hero-tagline p{
+  font-family:'Comic Neue','Patrick Hand',cursive;
+  font-size:clamp(17px,2.6vw,21px);line-height:1.45;font-weight:700;
+}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:20px}
+.hero-cta{
+  display:inline-block;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%);
+  filter:drop-shadow(5px 5px 0 var(--ink));
+  padding:12px 26px;text-decoration:none;
+  font-family:'Bangers','Anton',sans-serif;font-size:20px;letter-spacing:.08em;
+}
+.hero-cta::before{content:"▶ ";color:var(--verm)}
+.hero-cta:hover{transform:translate(-2px,-2px);filter:drop-shadow(7px 7px 0 var(--ink))}
+.hero-cta:active{transform:translate(3px,3px);filter:drop-shadow(2px 2px 0 var(--ink))}
+.hero-cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hero-note{
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;
+  color:var(--verm);background:var(--paper);
+  border:2px solid var(--ink);
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:4px 10px;transform:rotate(-1deg);
+}
+
+/* torn paper edge: Hero → Contents */
+.torn-svg{display:block;width:100%;height:26px;margin-top:-26px;position:relative;z-index:3}
+
+/* ============ 00 PROLOGUE — 序章 (Chapter 0) ============
+   Full-bleed LIVE WALLPAPER, like the Hero cover: the Konoha valley
+   image fills the whole page edge-to-edge, with a slow Ken Burns drift,
+   scroll + mouse parallax and drifting petals over it.
+   v3 — LURUS LAYAR: the Frame 2 cascade is diagonal and leaves empty
+   white sides, so the wallpaper is ZOOMED IN per viewport (measured
+   from the artwork pixels) so the panels bleed off the screen edges
+   and no white/empty area shows anywhere. The zoom centres on the red
+   torii + village on desktop; on portrait screens the crop holds the
+   Hokage cliff + village (the torii cannot stay in frame on a tall
+   screen without white — the only torii windows there are 3-4x
+   close-ups with no village). Text sits on Hero-style chips and a
+   paper narration box so it stays legible over the bright art.
+   No speedlines, no hatching here: the art itself is the ornament. */
+#prologue{
+  position:relative;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;color:#fff;
+}
+/* v4 — measured windows of the 1920x1080 art, torii visible everywhere.
+   Desktop 1920x1000 (aspect 1.92): window x670..1378 y410..778, torii 38%
+   of frame width (was 53% in v3), zoom 2.71x (was 3.77x) so the linework
+   stays crisp. S = 192000/(w*1.08): the .bg-mouse inset -4% makes the bg
+   element 1.08x the section. Same S/pos family serves the wide aspects;
+   only py differs per aspect band (see the laptop rules below). */
+.prologue-bg{background-image:url('./assets/img/prologue-konoha-kaskade.jpg');background-repeat:no-repeat;background-size:251.1% auto;background-position:55.3% 57.6%}
+#prologue .bg-mouse{transform:translate3d(calc(var(--mx,0)*4px),calc(var(--my,0)*3px),0)}
+#prologue .bg-anim{animation:kenburnsPrologue 60s ease-in-out infinite alternate}
+/* v3: the zoom lives in background-size now, so Ken Burns is only a
+   gentle 1.00->1.02 breathing drift (it shrinks the window around its
+   own centre, so it can never reveal white) */
+@keyframes kenburnsPrologue{
+  from{transform:scale(1) translate(0,0)}
+  to{transform:scale(1.02) translate(-.3%,-.2%)}
+}
+/* soft paper fade at the bottom so the text zone seats on the art */
+.prologue-shade{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,253,248,0) 58%,rgba(255,253,248,.28) 78%,rgba(255,253,248,.55));
+}
+#prologue .leaves{transform:translate3d(calc(var(--mx,0)*7px),calc(var(--my,0)*5px),0);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 10%,#000 78%,transparent)}
+/* v4 — portrait crops: torii stays in frame (close-up, village partly cut)
+   tablet 768x1024: window x952..1378 y410..978, torii 64% of frame
+   phone 390x844:   window x1122..1378 y414..968, torii 106% (bleeds) */
+@media (max-width:820px){
+  .prologue-bg{background-size:417.3% auto;background-position:63.7% 80.1%}
+}
+@media (max-width:480px){
+  .prologue-bg{background-size:694.4% auto;background-position:67.4% 78.7%}
+}
+/* v4 — tablet landscape 1180x820 (aspect 1.439): window x740..1378
+   y414..858, torii 43% of frame. Applies to landscape screens wider than
+   820px with aspect < 1.6. */
+@media (min-width:821px) and (max-aspect-ratio: 8/5){
+  .prologue-bg{background-size:278.6% auto;background-position:57.7% 65.1%}
+}
+/* v4 — laptop 1440x900 (aspect 1.60): window x670..1378 y416..858,
+   torii 38%. Aspect exactly 1.6 also matches the landscape rule above,
+   so this later rule wins. */
+@media (min-width:821px) and (min-aspect-ratio: 8/5) and (max-aspect-ratio: 17/10){
+  .prologue-bg{background-size:251.1% auto;background-position:55.3% 65.2%}
+}
+/* v4 — laptop 1366x768 (aspect 1.78): window x670..1378 y410..808,
+   torii 38%. */
+@media (min-width:821px) and (min-aspect-ratio: 17/10) and (max-aspect-ratio: 37/20){
+  .prologue-bg{background-size:251.1% auto;background-position:55.3% 60.1%}
+}
+.prologue-head{
+  position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;
+  /* top padding clears the fixed navbar: Prologue is the first section,
+     so anchor jumps clamp to scroll 0 and the section's own padding must
+     clear the bar (same 72px the other sections get via scroll-margin) */
+  padding:72px 24px 0;width:100%;max-width:1280px;margin:0 auto;
+}
+.prologue-kicker{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%);
+  filter:drop-shadow(4px 4px 0 var(--ink));
+  padding:6px 12px;font-weight:700;font-size:12px;letter-spacing:.25em;
+}
+.prologue-kicker .jp{color:var(--verm)}
+.prologue-page{
+  flex:none;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:5px 10px;font-weight:700;font-size:12px;letter-spacing:.15em;
+}
+.prologue-page i{display:inline-block;width:8px;height:8px;background:var(--verm);margin-right:7px;font-style:normal}
+.prologue-inner{
+  position:relative;z-index:2;
+  padding:24px 24px 56px;width:100%;max-width:1280px;margin:0 auto;
+}
+.prologue-title{
+  font-family:'Bangers','Anton','Arial Black',sans-serif;
+  font-size:clamp(52px,11vw,118px);line-height:.94;
+  color:#fff;
+  text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink),9px 9px 0 rgba(0,0,0,.3);
+}
+.prologue-title .jp{font-family:'Dela Gothic One',sans-serif;font-size:.5em;letter-spacing:.06em}
+/* caption chip under the title — paper, like a manga label */
+.prologue-caption{
+  display:inline-block;margin-top:18px;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);
+  filter:drop-shadow(3px 3px 0 var(--ink));
+  padding:5px 12px;font-weight:700;font-size:11px;letter-spacing:.22em;
+}
+.prologue-caption .jp{color:var(--verm);font-size:13px;letter-spacing:.1em;margin-left:8px;white-space:nowrap}
+/* narration in a Hero-style paper box — the tagline treatment */
+.prologue-narr{
+  margin-top:20px;max-width:640px;
+  background:var(--paper);color:var(--ink);
+  border:3px solid var(--ink);
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+  filter:drop-shadow(5px 5px 0 var(--ink));
+  padding:12px 16px;transform:rotate(-.5deg);
+  font-family:'Patrick Hand','Comic Neue',cursive;
+  font-size:clamp(17px,2.6vw,20px);line-height:1.5;font-weight:700;
+}
+.prologue-narr::before{content:"✦ ";color:var(--verm)}
+.prologue-next{
+  margin-top:22px;
+  font-weight:700;font-size:12px;letter-spacing:.22em;
+  color:#fff;text-shadow:2px 2px 0 var(--ink),-1px -1px 0 var(--ink),1px -1px 0 var(--ink),-1px 1px 0 var(--ink);
+}
+.prologue-next .jp{color:var(--verm)}
+.prologue-reveal{
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .prologue-reveal{opacity:0;transform:translateY(26px)}
+html.js .prologue-reveal.in-view{opacity:1;transform:none}
+
+/* ============ CONTENTS — manga panels ============ */
+#daftar-isi{
+  position:relative;
+  overflow:hidden;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.06) 1px,transparent 1.2px);
+  background-size:16px 16px;
+  padding:56px 24px 90px;
+}
+/* corner halftone — dense tone sweeping in from two opposite corners, fading inward */
+#daftar-isi::before,#daftar-isi::after{
+  content:"";position:absolute;width:380px;height:380px;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(23,21,19,.30) 2.1px,transparent 2.5px);
+  background-size:12px 12px;
+}
+#daftar-isi::before{
+  top:0;left:0;
+  -webkit-mask-image:radial-gradient(340px at 0% 0%,#000 0%,transparent 68%);
+  mask-image:radial-gradient(340px at 0% 0%,#000 0%,transparent 68%);
+}
+#daftar-isi::after{
+  bottom:0;right:0;
+  -webkit-mask-image:radial-gradient(340px at 100% 100%,#000 0%,transparent 68%);
+  mask-image:radial-gradient(340px at 100% 100%,#000 0%,transparent 68%);
+}
+.toc-inner{max-width:860px;margin:0 auto;position:relative;z-index:1}
+.toc-title{
+  font-family:'Bangers','Anton',sans-serif;
+  font-size:clamp(36px,7vw,54px);letter-spacing:.04em;
+  /* manga text effect: one hard vermilion offset shadow behind the ink title */
+  text-shadow:4px 4px 0 var(--verm);
+}
+.toc-title .jp{color:var(--verm);font-size:.62em}
+.toc-orn{display:flex;align-items:center;gap:12px;margin-top:10px}
+.toc-orn::before,.toc-orn::after{content:"";flex:1;height:3px;background:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.toc-orn span{color:var(--ink);font-size:14px;letter-spacing:.3em}
+.toc-orn span b{color:var(--verm);font-weight:400}
+.toc-sub{font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;margin-top:12px;color:#555}
+.toc-list{list-style:none;margin-top:28px;display:grid;gap:16px}
+.toc-list li{
+  position:relative;
+  background:#fff;border:3px solid var(--ink);
+  /* manga panel: diagonal-cut opposite corners, hard offset shadow */
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+  filter:drop-shadow(5px 5px 0 var(--ink));
+}
+/* the whole row is one link: the anchor is the row's grid container,
+   so the full panel — not just the title — is clickable and focusable.
+   All panel visuals stay on the <li>; only the layout moves here. */
+.toc-link{
+  display:grid;grid-template-columns:84px 1fr;gap:2px 16px;align-items:center;
+  position:relative;
+  padding:16px 18px;
+  text-decoration:none;color:inherit;
+}
+.toc-link:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+/* hover (fine pointers only): the row lifts a touch, shadow hardens —
+   subtle, manga, never flashy. The lift rides on the <li> so the whole
+   panel (border + shadow + rotation) moves together. */
+@media (pointer:fine){
+  .toc-list li{transition:transform .18s ease,filter .18s ease}
+  .toc-list li:nth-child(odd):has(.toc-link:hover),
+  .toc-list li:nth-child(odd):has(.toc-link:focus-visible){transform:rotate(-.5deg) translateY(-2px);filter:drop-shadow(7px 7px 0 var(--ink))}
+  .toc-list li:nth-child(even):has(.toc-link:hover),
+  .toc-list li:nth-child(even):has(.toc-link:focus-visible){transform:rotate(.5deg) translateY(-2px);filter:drop-shadow(7px 7px 0 var(--ink))}
+}
+/* vermilion chapter tab on the panel's left edge — accent cycles red → orange → yellow per row */
+.toc-list li::before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:5px;
+  background:var(--verm);pointer-events:none;
+}
+.toc-list li:nth-child(3n+2)::before{background:var(--org)}
+.toc-list li:nth-child(3n)::before{background:var(--yel)}
+.toc-list li::after{
+  content:"";position:absolute;bottom:0;right:0;width:56px;height:56px;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);
+  background-size:9px 9px;opacity:.14;
+}
+.toc-list li:nth-child(odd){transform:rotate(-.5deg)}
+.toc-list li:nth-child(even){transform:rotate(.5deg)}
+.toc-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--ink);color:var(--paper);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+  transform:rotate(1.5deg);
+}
+.toc-jp{grid-row:span 2;font-family:'Dela Gothic One',sans-serif;font-size:20px;color:var(--verm)}
+.toc-name{font-family:'Bangers','Anton',sans-serif;font-size:26px;letter-spacing:.03em}
+.toc-name .toc-here{
+  font-family:'Rubik',sans-serif;font-size:10px;font-weight:700;letter-spacing:.15em;
+  background:var(--ink);color:var(--paper);padding:3px 8px;margin-left:10px;vertical-align:middle;
+  white-space:nowrap;
+}
+.toc-desc{grid-column:2;font-size:15px;line-height:1.55;color:#333;padding-right:52px} /* clear of the absolute .toc-no chip at top-right */
+.toc-desc em{font-family:'Comic Neue','Patrick Hand',cursive;font-style:normal;font-weight:700}
+.toc-note{
+  margin-top:28px;text-align:center;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;
+}
+@media (min-width:768px){
+  .toc-list .toc-link{grid-template-columns:110px 200px 1fr}
+  .toc-jp{grid-row:auto}
+  .toc-desc{grid-column:auto}
+}
+
+/* ============ 02 ABOUT — 第一話 (Chapter 1) ============ */
+#about{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.13) 1.4px,transparent 1.6px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+  color:var(--ink);
+}
+.about-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.about-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.about-kicker{
+  display:inline-block;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:6px 12px;font-weight:700;font-size:12px;letter-spacing:.25em;
+}
+.about-kicker .jp{color:var(--verm)}
+.about-page{
+  flex:none;background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:5px 10px;font-weight:700;font-size:12px;letter-spacing:.15em;
+}
+.about-page i{display:inline-block;width:8px;height:8px;background:var(--verm);margin-right:7px;font-style:normal}
+/* big ink title on paper — one thin vermilion rule underneath, no shadow stack */
+.about-title{
+  font-family:'Bangers','Anton',sans-serif;
+  font-size:clamp(48px,9vw,80px);line-height:.95;letter-spacing:.03em;margin-top:22px;
+  color:var(--ink);
+}
+.about-title .jp{color:var(--ink);font-size:.58em}
+.about-title-rule{height:3px;background:var(--ink);margin-top:14px;position:relative}
+.about-title-rule::after{content:"";position:absolute;right:0;top:-4px;width:64px;height:11px;background:var(--verm)}
+/* establishing panel — the Flow cover, contained in ONE framed panel, never behind text */
+.about-est{
+  margin-top:30px;
+  border:2px solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  background:#fff;
+}
+.about-est picture{display:block}
+.about-est img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%}
+@media (min-width:768px){
+  .about-est img{aspect-ratio:16/9}
+}
+.about-est figcaption{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  border-top:2px solid var(--ink);
+  padding:8px 14px;
+  font-size:11px;font-weight:700;letter-spacing:.22em;
+}
+.about-est figcaption .jp{color:var(--verm);font-size:13px;letter-spacing:.1em}
+/* living establishing panel — clouds drift + leaves fall in a loop, clipped to the panel */
+.about-est-media{position:relative;overflow:hidden}
+.about-est-clouds,.about-est-leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.about-est-clouds{z-index:1}
+.about-est-leaves{z-index:2}
+.est-cloud{
+  position:absolute;width:180px;height:56px;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(255,253,248,.9),rgba(255,253,248,0) 70%);
+  filter:blur(2px);opacity:.7;
+  animation:estCloudDrift 55s linear infinite;
+}
+.est-cloud.c1{top:6%;animation-duration:55s;animation-delay:-18s}
+.est-cloud.c2{top:20%;width:140px;height:44px;opacity:.55;animation-duration:75s;animation-delay:-48s}
+@keyframes estCloudDrift{from{left:-35%}to{left:105%}}
+.est-leaf{
+  position:absolute;top:-12%;left:var(--x);width:var(--s);height:var(--s);
+  opacity:var(--o);
+  animation:estLeafFall var(--dur) linear var(--delay) infinite;
+  will-change:top,transform;
+}
+.est-leaf svg{display:block;width:100%;height:100%;animation:leafFlutter 2.6s ease-in-out infinite alternate}
+@keyframes estLeafFall{
+  0%{top:-12%;transform:translateX(0) rotate(0deg)}
+  25%{top:22%;transform:translateX(var(--sway)) rotate(100deg)}
+  50%{top:52%;transform:translateX(calc(var(--sway) * -1)) rotate(190deg)}
+  75%{top:82%;transform:translateX(var(--sway)) rotate(280deg)}
+  100%{top:112%;transform:translateX(0) rotate(350deg)}
+}
+/* opening narration — plain caption box, 2px border, thin vermilion top rule */
+.about-narr{
+  margin-top:30px;max-width:640px;
+  background:#fff;color:var(--ink);
+  border:2px solid var(--ink);
+  border-top:5px solid var(--verm);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:20px 24px;
+}
+.about-narr p{
+  font-family:'Comic Neue','Patrick Hand',cursive;
+  font-size:clamp(17px,2.6vw,21px);line-height:1.5;font-weight:700;
+}
+/* panels — clean vertical stack, 2px borders, room to breathe, one accent colour each */
+.about-panels{margin-top:36px;display:grid;gap:24px}
+.about-reveal{
+  width:100%;max-width:640px;
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .about-reveal{opacity:0;transform:translateY(26px)}
+html.js .about-reveal.in-view{opacity:1;transform:none}
+.about-reveal:nth-child(2){justify-self:end}
+.about-reveal:nth-child(3){justify-self:start}
+.about-panel{
+  position:relative;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:22px 22px 18px;
+}
+.about-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--verm))}
+.about-panel-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+}
+.about-panel p.about-panel-jp{font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--acc,var(--verm))}
+.about-panel h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(26px,4.5vw,32px);
+  letter-spacing:.03em;margin-top:4px;
+}
+.about-panel>p{font-size:15px;line-height:1.6;color:#333;margin-top:8px}
+.about-route{list-style:none;margin-top:12px;display:grid;gap:10px}
+.about-route li{
+  position:relative;padding-left:22px;
+  font-size:15px;line-height:1.55;color:#333;
+  border-left:2px dashed var(--acc,var(--verm));
+}
+.about-route li::before{
+  content:"\2726";position:absolute;left:-8px;top:1px;
+  font-size:12px;color:var(--acc,var(--verm));
+}
+.about-route b{color:var(--ink)}
+.about-next{
+  margin-top:14px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;font-weight:700;
+  color:var(--acc,var(--verm));
+}
+.about-next-ch{
+  margin-top:56px;text-align:center;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;letter-spacing:.06em;
+  color:var(--ink);
+}
+.about-next-ch::before{content:"\2726 ";color:var(--verm)}
+.about-next-ch .jp{font-size:16px}
+
+/* ============ 03 SKILLS — 第二話 (Chapter 2) ============ */
+#skills{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.13) 1.4px,transparent 1.6px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+  color:var(--ink);
+}
+.skills-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.skills-sfx{
+  margin-top:12px;text-align:right;
+  font-family:'Dela Gothic One',sans-serif;font-size:16px;color:var(--verm);
+  letter-spacing:.12em;
+}
+.skills-groups{margin-top:32px;display:grid;gap:48px}
+.skills-group{min-width:0}
+.skills-group-label{
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+  border-bottom:2px solid var(--ink);
+  padding-bottom:8px;margin-bottom:18px;
+}
+.skills-group-label .jp{font-family:'Dela Gothic One',sans-serif;font-size:15px;color:var(--acc,var(--verm))}
+.skills-group-label h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(22px,4vw,28px);letter-spacing:.04em;
+}
+.skills-group-label .count{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.2em}
+.skills-grid{display:grid;gap:16px}
+.skills-grid-core{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.skills-grid-core{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1100px){.skills-grid-core{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.skills-grid-tools{grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){.skills-grid-tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skills-grid-pro{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:768px){.skills-grid-pro{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.skills-reveal{
+  min-width:0;
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .skills-reveal{opacity:0;transform:translateY(26px)}
+html.js .skills-reveal.in-view{opacity:1;transform:none}
+.skills-panel{
+  position:relative;height:100%;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink);
+  padding:18px 16px 14px;
+  transform:rotate(var(--tilt,0deg));
+}
+.skills-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--verm))}
+.skills-panel-no{
+  position:absolute;top:8px;right:10px;z-index:2;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);padding:2px 7px;
+  font-weight:700;font-size:11px;letter-spacing:.15em;
+}
+.skills-panel h4{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(19px,2.6vw,23px);
+  letter-spacing:.03em;line-height:1.05;margin-top:6px;padding-right:24px;
+  overflow-wrap:break-word;
+}
+.skills-panel-core,.skills-panel-pro{
+  min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;
+}
+.skills-panel-core h4,.skills-panel-pro h4{margin-top:auto;padding-right:0}
+.skills-panel-tool{padding:22px 20px 18px}
+.skills-panel-tool h4{font-size:clamp(28px,4.5vw,34px);padding-right:30px}
+.skills-panel .tag{
+  font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--acc,var(--verm));
+}
+.skills-panel-tool p{font-size:13px;line-height:1.55;color:#333;margin-top:8px}
+
+/* ============ 04 EXPERIENCE — 第三話 (Chapter 3) ============
+   Open world: scroll = the camera walking past 3 locations, newest first.
+   One vertical route rail; each stop is one BIG panel + a small field note.
+   One accent colour per stop only: 01 vermilion, 02 yellow, 03 orange. */
+#experience{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.13) 1.4px,transparent 1.6px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+  color:var(--ink);
+}
+.exp-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.exp-intro{
+  font-family:'Patrick Hand','Comic Neue',cursive;
+  font-size:clamp(17px,2.6vw,20px);line-height:1.5;font-weight:700;
+  margin-top:22px;max-width:620px;
+}
+.exp-legend{
+  margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.22em;
+}
+.exp-legend b{color:var(--verm);font-weight:700}
+.exp-journey{position:relative;margin-top:40px}
+/* route rail — dashed ink track down the left, solid ink progress fill on top */
+.exp-journey::before{
+  content:"";position:absolute;left:14px;top:26px;bottom:26px;width:2px;
+  background-image:linear-gradient(var(--ink) 55%,transparent 45%);
+  background-size:2px 12px;opacity:.35;
+}
+.exp-progress{
+  position:absolute;left:13px;top:26px;width:4px;height:0;
+  background:var(--ink);
+}
+.exp-stops{list-style:none;display:grid;gap:44px}
+.exp-stop{
+  display:grid;grid-template-columns:30px minmax(0,1fr);gap:16px;
+  align-items:start;min-width:0;
+}
+/* route marker — paper disc on the rail, fills with the stop's accent when reached */
+.exp-marker{
+  width:30px;height:30px;border-radius:50%;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;letter-spacing:.02em;
+  position:relative;z-index:1;
+  transition:background .4s ease,color .4s ease;
+}
+.exp-stop.done .exp-marker{background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8)}
+.exp-reveal{
+  min-width:0;
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .exp-reveal{opacity:0;transform:translateY(26px)}
+html.js .exp-reveal.in-view{opacity:1;transform:none}
+.exp-body{min-width:0}
+/* desktop zig-zag — odd stops hug the rail, even stops step right */
+@media (min-width:768px){
+  .exp-stop:nth-child(odd) .exp-body{margin-right:72px}
+  .exp-stop:nth-child(even) .exp-body{margin-left:72px}
+}
+.exp-panel{
+  position:relative;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:24px 22px 20px;
+}
+.exp-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--verm))}
+/* halftone corner on stop 02 only — one small manga ornament per stop, kept spare */
+.exp-panel.tone::after{
+  content:"";position:absolute;bottom:0;right:0;width:64px;height:64px;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);
+  background-size:9px 9px;opacity:.14;
+  -webkit-mask-image:linear-gradient(315deg,#000 15%,transparent 70%);
+  mask-image:linear-gradient(315deg,#000 15%,transparent 70%);
+}
+.exp-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+}
+.exp-loc{
+  font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--acc,var(--verm));
+}
+.exp-jp{font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--acc,var(--verm));margin-top:4px}
+.exp-panel h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(28px,5vw,38px);
+  letter-spacing:.03em;line-height:1;margin-top:6px;padding-right:44px;
+}
+.exp-co{font-size:15px;font-weight:700;line-height:1.45;margin-top:10px}
+.exp-date{
+  display:inline-block;margin-top:12px;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);
+  border:2px solid var(--ink);
+  padding:4px 10px;font-weight:700;font-size:11px;letter-spacing:.18em;
+}
+.exp-panel>p.exp-sum{font-size:15px;line-height:1.6;color:#333;margin-top:12px}
+.exp-panel.has-sfx .exp-sum{padding-right:58px} /* clear of the SFX ornament */
+/* small SFX ornament, bottom-right of the panel — stops 01 and 03 only */
+.exp-sfx{
+  position:absolute;bottom:10px;right:14px;
+  font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--acc,var(--verm));
+  transform:rotate(-6deg);opacity:.9;pointer-events:none;
+}
+.exp-note{
+  margin-top:12px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:17px;font-weight:700;line-height:1.45;
+}
+.exp-note::before{content:"◆ ";color:var(--acc,var(--verm))}
+.exp-note .jp{font-size:15px}
+
+/* ============ 05 EDUCATION — 第四話 (Chapter 4) ============
+   Zig-zag panel timeline: one vertical rail, two panels alternating
+   left / right on desktop (centre rail), stacked on the left rail on
+   mobile. One accent colour per panel only: 01 yellow, 02 orange. */
+#education{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.13) 1.4px,transparent 1.6px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+  color:var(--ink);
+}
+.edu-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.edu-intro{
+  font-family:'Patrick Hand','Comic Neue',cursive;
+  font-size:clamp(17px,2.6vw,20px);line-height:1.5;font-weight:700;
+  margin-top:22px;max-width:620px;
+}
+.edu-legend{
+  margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.22em;
+}
+.edu-legend b{color:var(--verm);font-weight:700}
+.edu-timeline{position:relative;margin-top:44px}
+/* timeline rail — dashed ink track down the left (mobile) / centre (desktop) */
+.edu-timeline::before{
+  content:"";position:absolute;left:25px;top:14px;bottom:14px;width:2px;
+  background-image:linear-gradient(var(--ink) 55%,transparent 45%);
+  background-size:2px 12px;opacity:.35;
+}
+.edu-stops{list-style:none;display:grid;gap:48px}
+.edu-stop{position:relative;min-width:0;padding-left:64px}
+/* year marker — paper chip sitting on the rail, rail runs through its centre */
+.edu-year{
+  position:absolute;left:0;top:2px;z-index:1;
+  min-width:52px;height:30px;padding:0 8px;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;letter-spacing:.06em;
+}
+.edu-year::after{ /* small accent diamond joining the year chip to the panel */
+  content:"";position:absolute;right:-5px;top:50%;margin-top:-4px;
+  width:8px;height:8px;background:var(--acc,var(--verm));
+  border:2px solid var(--ink);transform:rotate(45deg);
+}
+.edu-reveal{
+  min-width:0;
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .edu-reveal{opacity:0;transform:translateY(26px)}
+html.js .edu-reveal.in-view{opacity:1;transform:none}
+.edu-panel{
+  position:relative;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:24px 22px 20px;
+}
+.edu-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--verm))}
+/* halftone corner on panel 02 only — one small manga ornament, kept spare */
+.edu-panel.tone::after{
+  content:"";position:absolute;bottom:0;right:0;width:64px;height:64px;pointer-events:none;
+  background-image:radial-gradient(var(--ink) 1px,transparent 1.2px);
+  background-size:9px 9px;opacity:.14;
+  -webkit-mask-image:linear-gradient(315deg,#000 15%,transparent 70%);
+  mask-image:linear-gradient(315deg,#000 15%,transparent 70%);
+}
+.edu-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+}
+.edu-kind{
+  font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--acc,var(--verm));
+}
+.edu-jp{font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--acc,var(--verm));margin-top:4px}
+.edu-panel h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(26px,4.5vw,34px);
+  letter-spacing:.03em;line-height:1.02;margin-top:6px;padding-right:44px;
+}
+.edu-sub{font-size:15px;font-weight:700;line-height:1.45;margin-top:10px}
+.edu-sub-en{font-size:14px;line-height:1.55;color:#333;margin-top:2px}
+.edu-date{
+  display:inline-block;margin-top:14px;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);
+  border:2px solid var(--ink);
+  padding:4px 10px;font-weight:700;font-size:11px;letter-spacing:.18em;
+}
+.edu-status{
+  display:inline-block;margin-top:14px;margin-left:8px;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  padding:4px 10px;font-weight:700;font-size:11px;letter-spacing:.18em;
+}
+.edu-note{
+  margin-top:12px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:17px;font-weight:700;line-height:1.45;
+}
+.edu-note::before{content:"◆ ";color:var(--acc,var(--verm))}
+.edu-note .jp{font-size:15px}
+/* desktop zig-zag — centre rail, panels alternate left / right */
+@media (min-width:768px){
+  .edu-timeline::before{left:50%;margin-left:-1px}
+  .edu-stop{padding-left:0}
+  .edu-stop:nth-child(odd) .edu-panel{margin-right:calc(50% + 44px)}
+  .edu-stop:nth-child(even) .edu-panel{margin-left:calc(50% + 44px)}
+  .edu-stop:nth-child(even) .edu-note{text-align:right} /* note sits under its right-hand panel */
+  .edu-year{left:50%;top:2px;transform:translateX(-50%)}
+  .edu-year::after{display:none}
+}
+
+/* ============ 06 CONTACT — 裏表紙 (Last Page) ============ */
+#contact{
+  position:relative;
+  background:var(--paper);
+  background-image:radial-gradient(rgba(23,21,19,.13) 1.4px,transparent 1.6px);
+  background-size:16px 16px;
+  padding:72px 24px 96px;
+  overflow:hidden;
+  color:var(--ink);
+}
+.contact-inner{position:relative;z-index:2;max-width:860px;margin:0 auto}
+.contact-intro{
+  font-family:'Patrick Hand','Comic Neue',cursive;
+  font-size:clamp(20px,3.2vw,26px);line-height:1.45;font-weight:700;
+  margin-top:26px;max-width:620px;
+}
+.contact-sub{font-size:15px;line-height:1.6;color:#333;margin-top:10px;max-width:620px}
+.contact-reveal{
+  transition:opacity .6s ease var(--d,0s),transform .6s ease var(--d,0s);
+}
+html.js .contact-reveal{opacity:0;transform:translateY(26px)}
+html.js .contact-reveal.in-view{opacity:1;transform:none}
+/* two link cards — paper panels, one accent colour each */
+.contact-links{margin-top:34px;display:grid;gap:20px}
+@media (min-width:768px){.contact-links{grid-template-columns:1fr 1fr}}
+.contact-card{
+  position:relative;display:block;text-decoration:none;
+  background:#fff;border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:22px 22px 18px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.contact-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--acc,var(--verm))}
+.contact-card:hover,.contact-card:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.contact-card:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.contact-card-no{
+  position:absolute;top:10px;right:12px;z-index:2;
+  background:var(--acc,var(--verm));color:var(--acc-ink,#fffdf8);padding:2px 8px;
+  font-weight:700;font-size:11px;letter-spacing:.2em;
+}
+.contact-card-kind{font-size:11px;font-weight:700;letter-spacing:.22em;color:var(--acc,var(--verm))}
+.contact-card-jp{font-family:'Dela Gothic One',sans-serif;font-size:17px;color:var(--acc,var(--verm));margin-top:4px}
+.contact-card h3{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(28px,4.5vw,34px);
+  letter-spacing:.03em;margin-top:4px;padding-right:44px;
+}
+.contact-card-hint{font-size:14px;line-height:1.55;color:#333;margin-top:8px}
+.contact-card-hint span{color:var(--acc,var(--verm));font-weight:700}
+/* form — same paper panel as v2, 2px border, hard shadow */
+.contact-form{
+  margin-top:34px;
+  background:#fff;border:2px solid var(--ink);
+  border-top:5px solid var(--verm);
+  box-shadow:5px 5px 0 var(--ink);
+  padding:24px 22px 22px;
+}
+.contact-form-title{
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(22px,4vw,26px);letter-spacing:.04em;
+}
+.contact-form-title .jp{font-size:.7em;color:var(--verm)}
+.contact-field{margin-top:16px}
+.contact-field label{
+  display:block;font-size:11px;font-weight:700;letter-spacing:.22em;margin-bottom:6px;
+}
+.contact-field input,.contact-field textarea{
+  display:block;width:100%;
+  font:inherit;font-size:15px;color:var(--ink);
+  background:var(--paper);
+  border:2px solid var(--ink);
+  padding:11px 12px;
+}
+.contact-field textarea{resize:vertical;min-height:110px;line-height:1.5}
+.contact-field input:focus,.contact-field textarea:focus{
+  outline:3px solid var(--verm);outline-offset:1px;
+}
+.contact-submit{
+  margin-top:20px;
+  display:inline-block;background:var(--ink);color:var(--paper);
+  border:2px solid var(--ink);box-shadow:4px 4px 0 var(--verm);
+  padding:13px 28px;font-size:13px;font-weight:700;letter-spacing:.18em;
+  cursor:pointer;
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.contact-submit:hover,.contact-submit:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--verm)}
+.contact-submit:focus-visible{outline:3px solid var(--verm);outline-offset:2px}
+.contact-submit:active{transform:translate(1px,1px);box-shadow:2px 2px 0 var(--verm)}
+#cf-status{
+  margin-top:14px;min-height:24px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;font-weight:700;
+  color:var(--verm);
+}
+/* back-cover close — double rule + THE END, vermilion accent */
+.contact-end{margin-top:60px;text-align:center}
+.contact-end-rule{height:7px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.contact-end-text{
+  margin-top:18px;
+  font-family:'Bangers','Anton',sans-serif;font-size:clamp(26px,5vw,34px);letter-spacing:.08em;
+}
+.contact-end-text .jp{font-size:.72em;color:var(--verm)}
+.contact-end-sub{
+  margin-top:6px;
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:18px;letter-spacing:.1em;
+}
+.contact-end-sub::before{content:"◆ ";color:var(--verm)}
+.contact-end-sub .jp{font-size:15px}
+.contact-foot{
+  margin-top:34px;text-align:center;
+  font-size:12px;line-height:1.9;letter-spacing:.06em;opacity:.85;
+}
+
+/* ============ FOOTER ============ */
+.foot{
+  position:relative;
+  background:var(--ink);color:var(--paper);
+  padding:44px 24px 30px;text-align:center;
+  font-size:13px;line-height:1.9;
+}
+.foot::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:16px;
+  background-image:radial-gradient(rgba(255,253,248,.55) 1.1px,transparent 1.2px);
+  background-size:10px 10px;
+  -webkit-mask-image:linear-gradient(to bottom,#000,transparent);
+  mask-image:linear-gradient(to bottom,#000,transparent);
+}
+.foot-tbc{
+  font-family:'Patrick Hand','Comic Neue',cursive;font-size:19px;
+  letter-spacing:.12em;margin-top:8px;
+}
+.foot-tbc::before{content:"◆ ";color:var(--verm)}
+.foot-tbc .jp{font-size:16px}
+.foot-music{opacity:.75}
+
+/* ============ TIKET 1 — global sakuga tap FX + brush cursor ============ */
+/* page-wide FX canvas: above everything, never intercepts input */
+#fx{
+  position:fixed;inset:0;z-index:200;pointer-events:none;
+  display:block;
+}
+/* brush cursor (fine pointers only; JS adds .brush-on to <html>) */
+#brushCursor{
+  position:fixed;left:0;top:0;z-index:201;pointer-events:none;
+  width:34px;height:34px;display:none;
+  will-change:transform;
+}
+#brushCursor svg{display:block;width:100%;height:100%;filter:drop-shadow(1px 2px 1px rgba(23,21,19,.45))}
+html.brush-on #brushCursor{display:block}
+/* hide the brush while a chapter card is open, so it never smudges the card */
+body.card-open #brushCursor{display:none}
+@media (pointer:fine){
+  html.brush-on, html.brush-on *{cursor:none !important}
+}
+@media (prefers-reduced-motion:reduce){
+  #brushCursor{display:none !important}
+}
+
+/* ============ SMALL SCREENS ============ */
+@media (max-width:480px){
+  .start-sfx{display:none}
+  .start-sfx2{display:none}
+  .start-burst{opacity:.2}
+  .hero-vert{display:none}
+  .hero-vert-l{display:none}
+  .hero-sfx{font-size:44px;top:10%}
+  .hero-sfx::before{inset:-22px -30px} /* burst clears the 50px fixed navbar on phones */
+  .hero-tagline{transform:rotate(-.4deg)}
+  .hero-head{padding:18px 16px 0}
+  .hero-inner{padding:20px 16px 48px}
+  .page-frame{inset:9px}
+  .prologue-head{padding:64px 16px 0}
+  .prologue-inner{padding:20px 16px 48px}
+  .prologue-kicker{font-size:11px;letter-spacing:.18em}
+  .prologue-caption{font-size:10px;letter-spacing:.16em}
+  #about{padding:56px 16px 72px}
+  #skills{padding:56px 16px 72px}
+  #experience{padding:56px 16px 72px}
+  #education{padding:56px 16px 72px}
+  #contact{padding:56px 16px 72px}
+  .about-kicker{font-size:11px;letter-spacing:.18em}
+  .about-est{margin-top:24px}
+  .about-narr{margin-top:24px}
+  .about-panels{margin-top:28px;gap:20px}}
+
+/* ============ REDUCED MOTION — all motion off ============ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  .bg-anim{animation:none}
+  #startBtn{animation:none}
+  .leaf{display:none}
+  .est-cloud,.est-leaf{display:none}
+}
+</style>
+<noscript><style>#start{display:none!important}#main{display:block!important}#chapnav{display:flex!important}</style></noscript>
+</head>
+<body>
+
+<!-- page-turn overlay: ink fade + SFX -->
+<div id="pageTurn" aria-hidden="true"><span class="pt-sfx">バチッ</span></div>
+
+<!-- TIKET 3: chapter title card shown between sections (scroll + anchor jumps) -->
+<div id="chapterCard" aria-hidden="true">
+  <div class="cc-half cc-top" aria-hidden="true"></div>
+  <div class="cc-half cc-bottom" aria-hidden="true"></div>
+  <div class="cc-face" aria-hidden="true">
+    <p class="cc-jp" lang="ja">表紙</p>
+    <p class="cc-title">COVER</p>
+    <p class="cc-rule" aria-hidden="true"><i></i><span>◆</span><i></i></p>
+    <p class="cc-page">P. 001</p>
+  </div>
+</div>
+
+<!-- TIKET 4: chapter navbar — fixed top, hidden on Start, appears after entering.
+     Links are plain anchors, so the existing chapter-card jump handler plays the card. -->
+<nav id="chapnav" aria-label="Chapters">
+  <button id="chapnavToggle" type="button" aria-expanded="false" aria-controls="chapnavList">
+    <span aria-hidden="true">☰</span> <span class="jp" lang="ja">目次</span> MENU
+  </button>
+  <p class="chapnav-now" id="chapnavNow" aria-hidden="true"><span class="jp" lang="ja">表紙</span> COVER</p>
+  <ul class="chapnav-list" id="chapnavList">
+    <li><a href="#prologue"><span class="no">00</span><span class="jp" lang="ja">序章</span><span class="en">PROLOGUE</span></a></li>
+    <li><a href="#hero"><span class="no">01</span><span class="jp" lang="ja">表紙</span><span class="en">COVER</span></a></li>
+    <li><a href="#daftar-isi"><span class="no">02</span><span class="jp" lang="ja">目次</span><span class="en">CONTENTS</span></a></li>
+    <li><a href="#about"><span class="no">03</span><span class="jp" lang="ja">第一話</span><span class="en">ABOUT</span></a></li>
+    <li><a href="#skills"><span class="no">04</span><span class="jp" lang="ja">第二話</span><span class="en">SKILLS</span></a></li>
+    <li><a href="#experience"><span class="no">05</span><span class="jp" lang="ja">第三話</span><span class="en">EXPERIENCE</span></a></li>
+    <li><a href="#education"><span class="no">06</span><span class="jp" lang="ja">第四話</span><span class="en">EDUCATION</span></a></li>
+    <li><a href="#contact"><span class="no">07</span><span class="jp" lang="ja">裏表紙</span><span class="en">CONTACT</span></a></li>
+  </ul>
+</nav>
+
+<!-- ============ 00 START — Storm title screen ============ -->
+<section id="start" aria-label="Welcome screen">
+  <div class="bg-scroll" aria-hidden="true"><div class="bg-mouse"><div class="bg-anim start-bg"></div></div></div>
+  <div class="leaves" data-leaves aria-hidden="true"></div>
+  <div class="start-shade" aria-hidden="true"></div>
+  <svg class="start-burst" viewBox="0 0 800 600" aria-hidden="true"><g stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round"><line x1="490" y1="300" x2="830" y2="300"/><line x1="487" y1="323" x2="699" y2="380"/><line x1="478" y1="345" x2="772" y2="515"/><line x1="464" y1="364" x2="619" y2="519"/><line x1="445" y1="378" x2="615" y2="672"/><line x1="423" y1="387" x2="480" y2="599"/><line x1="400" y1="390" x2="400" y2="730"/><line x1="377" y1="387" x2="320" y2="599"/><line x1="355" y1="378" x2="185" y2="672"/><line x1="336" y1="364" x2="181" y2="519"/><line x1="322" y1="345" x2="28" y2="515"/><line x1="313" y1="323" x2="101" y2="380"/><line x1="310" y1="300" x2="-30" y2="300"/><line x1="313" y1="277" x2="101" y2="220"/><line x1="322" y1="255" x2="28" y2="85"/><line x1="336" y1="236" x2="181" y2="81"/><line x1="355" y1="222" x2="185" y2="-72"/><line x1="377" y1="213" x2="320" y2="1"/><line x1="400" y1="210" x2="400" y2="-130"/><line x1="423" y1="213" x2="480" y2="1"/><line x1="445" y1="222" x2="615" y2="-72"/><line x1="464" y1="236" x2="619" y2="81"/><line x1="478" y1="255" x2="772" y2="85"/><line x1="487" y1="277" x2="699" y2="220"/></g></svg>
+  <div class="start-halftone" aria-hidden="true"></div>
+  <span class="sfx start-sfx" aria-hidden="true">ドン</span>
+  <span class="sfx start-sfx2" aria-hidden="true">ザッ</span>
+  <div class="page-frame" aria-hidden="true"></div>
+  <p class="start-vert" lang="ja" aria-hidden="true">序章</p>
+  <div class="start-tone tl" aria-hidden="true"></div>
+  <div class="start-tone br" aria-hidden="true"></div>
+  <div class="start-tone tr" aria-hidden="true"></div>
+  <svg class="start-maple m1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 L13.8 7 L19.5 4.5 L16.5 10 L22 11.5 L16 13.5 L18 19.5 L12.8 16 L12 22 L11.2 16 L6 19.5 L8 13.5 L2 11.5 L7.5 10 L4.5 4.5 L10.2 7 Z" fill="#a63a2a"/></svg>
+  <svg class="start-maple m2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 L13.8 7 L19.5 4.5 L16.5 10 L22 11.5 L16 13.5 L18 19.5 L12.8 16 L12 22 L11.2 16 L6 19.5 L8 13.5 L2 11.5 L7.5 10 L4.5 4.5 L10.2 7 Z" fill="#fffdf8"/></svg>
+  <div class="start-inner">
+    <p class="start-kicker">Manga Portfolio — Vol. 3</p>
+    <h1 class="start-title">RYAN FAHRI<br>ATANTO</h1>
+    <svg class="start-brush" viewBox="0 0 132 18" aria-hidden="true"><path d="M2 8 C 24 2, 56 2, 82 5 C 102 7, 120 7, 130 6 C 122 10, 104 13, 78 15 C 50 16, 20 14, 2 11 Z" fill="#fffdf8"/><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="#a63a2a" transform="translate(112,1) scale(0.5)"/></svg>
+    <p><span class="start-role">NETWORK OPERATION ENGINEER</span></p>
+    <p class="start-jp" lang="ja">ライアン・ファーリ・アタント</p>
+    <button id="startBtn" type="button">▶ PRESS START</button>
+    <p class="start-hint">Click / tap / Enter to begin</p>
+  </div>
+  <p class="start-foot"><span class="start-prologue">PROLOGUE <span class="jp" lang="ja">第零話</span></span><span class="start-copy">© 2026 RYAN FAHRI ATANTO — READ FROM THE COVER</span></p>
+</section>
+
+<!-- ============ 00 PROLOGUE — 序章 (Chapter 0) ============ -->
+<main id="main">
+  <section id="prologue" aria-label="Prologue — Chapter 0" data-chapter="序章" data-title="PROLOGUE" data-page="P. 000">
+    <div class="bg-scroll" aria-hidden="true"><div class="bg-mouse"><div class="bg-anim prologue-bg"></div></div></div>
+    <div class="leaves" data-leaves aria-hidden="true"></div>
+    <div class="prologue-shade" aria-hidden="true"></div>
+    <div class="prologue-head prologue-reveal" style="--d:.0s">
+      <p class="prologue-kicker"><span class="jp" lang="ja">序章</span> — PROLOGUE · ESTABLISHING SHOT</p>
+      <p class="prologue-page"><i aria-hidden="true"></i>P. 000</p>
+    </div>
+    <div class="prologue-inner">
+      <h2 class="prologue-title prologue-reveal" style="--d:.08s">PROLOGUE <span class="jp" lang="ja">序章</span></h2>
+      <p class="prologue-caption prologue-reveal" style="--d:.14s"><span>ESTABLISHING — KONOHA, THE VALLEY</span><span class="jp" lang="ja">始まり</span></p>
+      <p class="prologue-narr prologue-reveal" style="--d:.2s">A hidden village in a mountain valley — the place where everything begins.</p>
+      <p class="prologue-next prologue-reveal" style="--d:.28s">CONTINUED ON THE COVER — <span class="jp" lang="ja">表紙</span></p>
+    </div>
+  </section>
+
+<!-- ============ 01 HERO — 表紙 (Cover) + Contents ============ -->
+  <section id="hero" aria-label="Cover" data-chapter="表紙" data-page="P. 001" data-title="COVER">
+    <div class="bg-scroll" aria-hidden="true"><div class="bg-mouse"><div class="bg-anim hero-bg"></div></div></div>
+    <div class="leaves" data-leaves aria-hidden="true"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-halftone" aria-hidden="true"></div>
+    <div class="hero-halftone-b" aria-hidden="true"></div>
+    <span class="sfx hero-sfx" aria-hidden="true">ドン！</span>
+    <p class="hero-vert" lang="ja" aria-hidden="true">表紙</p>
+    <p class="hero-vert-l" lang="ja" aria-hidden="true">第一巻</p>
+    <div class="page-frame" aria-hidden="true"></div>
+
+    <div class="hero-head">
+      <p class="hero-kicker"><span class="jp" lang="ja">表紙</span> — COVER · FIRST PAGE</p>
+      <p class="hero-page"><i aria-hidden="true"></i>P. 001</p>
+    </div>
+
+    <div class="hero-inner">
+      <h2 class="hero-title">RYAN FAHRI<br>ATANTO</h2>
+      <p><span class="hero-role">NETWORK OPERATION ENGINEER</span></p>
+      <div class="hero-tagline">
+        <p>“From Klaten, keeping the world connected — one page at a time.”</p>
+      </div>
+      <div class="hero-actions">
+        <a class="hero-cta" href="#daftar-isi">OPEN THE BOOK ↓</a>
+        <span class="hero-note">It all starts from the cover!</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="daftar-isi" aria-label="Contents" data-chapter="目次" data-page="INDEX" data-title="CONTENTS">
+    <svg class="torn-svg" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,26 L0,14 L45,8 L95,18 L140,6 L190,16 L235,8 L290,20 L340,10 L395,16 L450,6 L505,18 L560,10 L615,20 L670,8 L725,16 L780,6 L835,18 L890,10 L945,20 L1000,8 L1055,16 L1110,6 L1160,18 L1200,10 L1200,26 Z" fill="#fffdf8"/>
+    </svg>
+    <div class="toc-inner">
+      <h2 class="toc-title">CONTENTS <span class="jp" lang="ja">目次</span></h2>
+      <div class="toc-orn" aria-hidden="true"><span>◆ <b>◆</b> ◆</span></div>
+      <p class="toc-sub">Seven pages, one story — read from the cover to the back cover.</p>
+      <ol class="toc-list">
+        <li>
+          <a class="toc-link" href="#prologue">
+            <span class="toc-no">00</span>
+            <span class="toc-jp" lang="ja">序章</span>
+            <span class="toc-name">Prologue <span class="toc-here">YOU ARE HERE</span></span>
+            <span class="toc-desc">The valley at dawn — a hidden village wakes, and the story begins.</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#hero">
+            <span class="toc-no">01</span>
+            <span class="toc-jp" lang="ja">表紙</span>
+            <span class="toc-name">Cover</span>
+            <span class="toc-desc">The first page. A world of ink, a village in the valley, and drifting red leaves.</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#about">
+            <span class="toc-no">02</span>
+            <span class="toc-jp" lang="ja">第一話</span>
+            <span class="toc-name">About <span class="toc-here">NOW OPEN</span></span>
+            <span class="toc-desc"><em>“Every chapter has its own beginning. This one starts in Klaten — a small town, big dreams, and a journey written one page at a time.”</em></span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#skills">
+            <span class="toc-no">03</span>
+            <span class="toc-jp" lang="ja">第二話</span>
+            <span class="toc-name">Skills</span>
+            <span class="toc-desc">One dense page of small panels, mixed freely.</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#experience">
+            <span class="toc-no">04</span>
+            <span class="toc-jp" lang="ja">第三話</span>
+            <span class="toc-name">Experience</span>
+            <span class="toc-desc">Open world — scroll, and the camera walks past the locations.</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#education">
+            <span class="toc-no">05</span>
+            <span class="toc-jp" lang="ja">第四話</span>
+            <span class="toc-name">Education</span>
+            <span class="toc-desc">A zig-zag timeline of panel frames.</span>
+          </a>
+        </li>
+        <li>
+          <a class="toc-link" href="#contact">
+            <span class="toc-no">06</span>
+            <span class="toc-jp" lang="ja">裏表紙</span>
+            <span class="toc-name">Contact</span>
+            <span class="toc-desc"><em>“The next page is written together — reach out to me.”</em></span>
+          </a>
+        </li>
+      </ol>
+      <p class="toc-note">All seven pages are open — read from the cover to the back cover.</p>
+    </div>
+  </section>
+
+  <!-- ============ 02 ABOUT — 第一話 (Chapter 1) ============ -->
+  <section id="about" aria-label="About — Chapter 1" data-chapter="第一話" data-page="CHAPTER 1 · P. 002" data-title="ABOUT">
+    <div class="about-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">第一話</span> — CHAPTER 1 · ABOUT</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 002</p>
+      </div>
+      <h2 class="about-title">ABOUT <span class="jp" lang="ja">第一話</span></h2>
+      <div class="about-title-rule" aria-hidden="true"></div>
+
+      <figure class="about-est">
+        <div class="about-est-media">
+          <picture>
+            <source media="(max-width: 767px)" srcset="./assets/img/sampul-flow-portrait.jpg">
+            <img src="./assets/img/sampul-flow-16x9.jpg" alt="Ink illustration of a hidden village in a mountain valley — the world of the story" loading="lazy">
+          </picture>
+          <div class="about-est-clouds" aria-hidden="true">
+            <span class="est-cloud c1"></span>
+            <span class="est-cloud c2"></span>
+          </div>
+          <div class="about-est-leaves" aria-hidden="true">
+            <span class="est-leaf" style="--x:12%;--s:15px;--o:.75;--dur:16s;--delay:-3s;--sway:18px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="#c96a2e" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="est-leaf" style="--x:34%;--s:12px;--o:.6;--dur:19s;--delay:-11s;--sway:24px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C14.5 6.5 19.5 8 19.5 13 C19.5 17.5 16 21 12 21.5 C8 21 4.5 17.5 4.5 13 C4.5 8 9.5 6.5 12 2.5 Z" fill="#a63a2a" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="est-leaf" style="--x:55%;--s:17px;--o:.7;--dur:15s;--delay:-7s;--sway:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="#d9a62e" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="est-leaf" style="--x:71%;--s:13px;--o:.55;--dur:21s;--delay:-15s;--sway:22px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C14.5 6.5 19.5 8 19.5 13 C19.5 17.5 16 21 12 21.5 C8 21 4.5 17.5 4.5 13 C4.5 8 9.5 6.5 12 2.5 Z" fill="#171513" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="est-leaf" style="--x:86%;--s:15px;--o:.7;--dur:17s;--delay:-5s;--sway:20px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="#a63a2a" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+            <span class="est-leaf" style="--x:46%;--s:11px;--o:.5;--dur:22s;--delay:-19s;--sway:14px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C14.5 6.5 19.5 8 19.5 13 C19.5 17.5 16 21 12 21.5 C8 21 4.5 17.5 4.5 13 C4.5 8 9.5 6.5 12 2.5 Z" fill="#c96a2e" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <figcaption><span>ESTABLISHING — KLATEN, THE VALLEY</span><span class="jp" lang="ja">始まり</span></figcaption>
+      </figure>
+
+      <div class="about-narr">
+        <p>“Every chapter has its own beginning. This one starts in Klaten — a small town, big dreams, and a journey written one page at a time.”</p>
+      </div>
+
+      <div class="about-panels">
+        <article class="about-reveal" style="--d:.0s">
+          <div class="about-panel p1" style="--acc:var(--yel);--acc-ink:#171513">
+            <span class="about-panel-no">01</span>
+            <p class="about-panel-jp" lang="ja">始まり</p>
+            <h3>THE BEGINNING</h3>
+            <p>Ryan Fahri Atanto — from Klaten, a small town with big dreams. This is where the story starts: one page, one chapter at a time.</p>
+          </div>
+        </article>
+        <article class="about-reveal" style="--d:.15s">
+          <div class="about-panel p2" style="--acc:var(--org);--acc-ink:#171513">
+            <span class="about-panel-no">02</span>
+            <p class="about-panel-jp" lang="ja">役割</p>
+            <h3>THE ROLE</h3>
+            <p>Network Operation Engineer — keeping the world connected. Right now at PT Supra Primatama Nusantara (Biznet), on the job since March 2025.</p>
+          </div>
+        </article>
+        <article class="about-reveal" style="--d:.3s">
+          <div class="about-panel p3" style="--acc:var(--verm);--acc-ink:#fffdf8">
+            <span class="about-panel-no">03</span>
+            <p class="about-panel-jp" lang="ja">旅</p>
+            <h3>THE JOURNEY</h3>
+            <p>Three roles since 2021 — one road, three stops:</p>
+            <ul class="about-route">
+              <li><b>2021–2024</b> Network Engineer — BOOMBAS CARLO MEDIANET</li>
+              <li><b>2024–2025</b> Housekeeping Public Area — Griya Persada Convention Hotel &amp; Resort</li>
+              <li><b>2025–now</b> Network Operation Engineer — Biznet</li>
+            </ul>
+            <p class="about-next">The full story is told in Chapter 3 — Experience. <span class="jp" lang="ja">第三話</span></p>
+          </div>
+        </article>
+      </div>
+
+      <p class="about-next-ch">CONTINUED IN CHAPTER 2 — SKILLS <span class="jp" lang="ja">第二話</span></p>
+    </div>
+  </section>
+
+  <section id="skills" aria-label="Skills — Chapter 2" data-chapter="第二話" data-title="SKILLS" data-page="CHAPTER 2 · P. 003">
+    <div class="skills-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">第二話</span> — CHAPTER 2 · SKILLS</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 003</p>
+      </div>
+      <h2 class="about-title">SKILLS <span class="jp" lang="ja">第二話</span></h2>
+      <div class="about-title-rule" aria-hidden="true"></div>
+      <p class="skills-sfx" lang="ja" aria-hidden="true">キラッ ✦</p>
+
+      <div class="skills-groups">
+        <div class="skills-group" style="--acc:var(--yel)">
+          <div class="skills-group-label">
+            <span class="jp" lang="ja">技術</span>
+            <h3>CORE NETWORK SKILLS</h3>
+            <span class="count">07 PANELS</span>
+          </div>
+          <div class="skills-grid skills-grid-core">
+            <article class="skills-reveal" style="--d:.0s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:-.7deg">
+                <span class="skills-panel-no">01</span>
+                <h4>COMPUTER &amp; NETWORK ENGINEERING</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.08s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:.6deg">
+                <span class="skills-panel-no">02</span>
+                <h4>FTTX NETWORKS</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.16s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:-.5deg">
+                <span class="skills-panel-no">03</span>
+                <h4>LAN</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.24s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:.8deg">
+                <span class="skills-panel-no">04</span>
+                <h4>ROUTER CONFIGURATION</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.32s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:-.6deg">
+                <span class="skills-panel-no">05</span>
+                <h4>BASIC MIKROTIK</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.4s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:.5deg">
+                <span class="skills-panel-no">06</span>
+                <h4>NETWORK TROUBLESHOOTING</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.48s">
+              <div class="skills-panel skills-panel-core" style="--acc:var(--yel);--acc-ink:#171513;--tilt:-.8deg">
+                <span class="skills-panel-no">07</span>
+                <h4>PING / TRACERT / IP CONFIGURATION</h4>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="skills-group" style="--acc:var(--org)">
+          <div class="skills-group-label">
+            <span class="jp" lang="ja">機材</span>
+            <h3>FIELD TOOLS &amp; EQUIPMENT</h3>
+            <span class="count">02 PANELS</span>
+          </div>
+          <div class="skills-grid skills-grid-tools">
+            <article class="skills-reveal" style="--d:.0s">
+              <div class="skills-panel skills-panel-tool" style="--acc:var(--org);--acc-ink:#171513;--tilt:-.6deg">
+                <span class="skills-panel-no">08</span>
+                <p class="tag">FIELD EQUIPMENT</p>
+                <h4>ONT</h4>
+                <p>Optical Network Terminal — the box where the fiber line meets the customer's home network.</p>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.12s">
+              <div class="skills-panel skills-panel-tool" style="--acc:var(--org);--acc-ink:#171513;--tilt:.7deg">
+                <span class="skills-panel-no">09</span>
+                <p class="tag">FIELD EQUIPMENT</p>
+                <h4>OTDR</h4>
+                <p>Optical Time-Domain Reflectometer — the instrument that traces faults along the fiber.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="skills-group" style="--acc:var(--verm)">
+          <div class="skills-group-label">
+            <span class="jp" lang="ja">仕事</span>
+            <h3>PROFESSIONAL SKILLS</h3>
+            <span class="count">04 PANELS</span>
+          </div>
+          <div class="skills-grid skills-grid-pro">
+            <article class="skills-reveal" style="--d:.0s">
+              <div class="skills-panel skills-panel-pro" style="--acc:var(--verm);--acc-ink:#fffdf8;--tilt:.6deg">
+                <span class="skills-panel-no">10</span>
+                <h4>PROBLEM SOLVING</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.08s">
+              <div class="skills-panel skills-panel-pro" style="--acc:var(--verm);--acc-ink:#fffdf8;--tilt:-.7deg">
+                <span class="skills-panel-no">11</span>
+                <h4>TEAMWORK</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.16s">
+              <div class="skills-panel skills-panel-pro" style="--acc:var(--verm);--acc-ink:#fffdf8;--tilt:.5deg">
+                <span class="skills-panel-no">12</span>
+                <h4>COMMUNICATION</h4>
+              </div>
+            </article>
+            <article class="skills-reveal" style="--d:.24s">
+              <div class="skills-panel skills-panel-pro" style="--acc:var(--verm);--acc-ink:#fffdf8;--tilt:-.6deg">
+                <span class="skills-panel-no">13</span>
+                <h4>ENGLISH</h4>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <p class="about-next-ch">CONTINUED IN CHAPTER 3 — EXPERIENCE <span class="jp" lang="ja">第三話</span></p>
+    </div>
+  </section>
+
+  <section id="experience" aria-label="Experience — Chapter 3" data-chapter="第三話" data-title="EXPERIENCE" data-page="CHAPTER 3 · P. 004">
+    <div class="exp-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">第三話</span> — CHAPTER 3 · EXPERIENCE</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 004</p>
+      </div>
+      <h2 class="about-title">EXPERIENCE <span class="jp" lang="ja">第三話</span></h2>
+      <div class="about-title-rule" aria-hidden="true"></div>
+      <p class="exp-intro">Three stops on the road so far — scroll on, and the camera keeps walking. Newest first.</p>
+      <p class="exp-legend">ROUTE <b>◆</b> 3 STOPS <b>◆</b> 2025 → 2021</p>
+
+      <div class="exp-journey">
+        <span class="exp-progress" aria-hidden="true"></span>
+        <ol class="exp-stops">
+          <li class="exp-stop exp-reveal" style="--d:.0s;--acc:var(--verm);--acc-ink:#fffdf8">
+            <span class="exp-marker" aria-hidden="true">01</span>
+            <div class="exp-body">
+              <div class="exp-panel has-sfx">
+                <span class="exp-no">01</span>
+                <p class="exp-loc">LOCATION 01 · THE CURRENT CHAPTER</p>
+                <p class="exp-jp" lang="ja">現場</p>
+                <h3>NETWORK OPERATION ENGINEER</h3>
+                <p class="exp-co">PT Supra Primatama Nusantara (Biznet)</p>
+                <p><span class="exp-date">MAR 2025 — PRESENT</span></p>
+                <p class="exp-sum">Keeping the network alive for thousands of customers — monitoring, fixing, and making sure the signal never goes out.</p>
+                <span class="exp-sfx" lang="ja" aria-hidden="true">ピカッ</span>
+              </div>
+              <p class="exp-note">Still on this road — the current chapter. <span class="jp" lang="ja">進行中</span></p>
+            </div>
+          </li>
+          <li class="exp-stop exp-reveal" style="--d:.12s;--acc:var(--yel);--acc-ink:#171513">
+            <span class="exp-marker" aria-hidden="true">02</span>
+            <div class="exp-body">
+              <div class="exp-panel tone">
+                <span class="exp-no">02</span>
+                <p class="exp-loc">LOCATION 02 · THE HOTEL</p>
+                <p class="exp-jp" lang="ja">宿</p>
+                <h3>HOUSEKEEPING PUBLIC AREA</h3>
+                <p class="exp-co">Griya Persada Convention Hotel &amp; Resort</p>
+                <p><span class="exp-date">JUL 2024 — MAR 2025</span></p>
+                <p class="exp-sum">Caring for the hotel's public spaces so every guest is welcomed by a place that is clean, tidy, and comfortable.</p>
+              </div>
+              <p class="exp-note">Eight months keeping every public space guest-ready. <span class="jp" lang="ja">もてなし</span></p>
+            </div>
+          </li>
+          <li class="exp-stop exp-reveal" style="--d:.24s;--acc:var(--org);--acc-ink:#171513">
+            <span class="exp-marker" aria-hidden="true">03</span>
+            <div class="exp-body">
+              <div class="exp-panel has-sfx">
+                <span class="exp-no">03</span>
+                <p class="exp-loc">LOCATION 03 · WHERE IT BEGAN</p>
+                <p class="exp-jp" lang="ja">出発</p>
+                <h3>NETWORK ENGINEER</h3>
+                <p class="exp-co">PT BOOMBAS CARLO MEDIANET</p>
+                <p><span class="exp-date">FEB 2021 — JAN 2024</span></p>
+                <p class="exp-sum">Building and maintaining networks from scratch — installation, configuration, and troubleshooting in the field.</p>
+                <span class="exp-sfx" lang="ja" aria-hidden="true">カチッ</span>
+              </div>
+              <p class="exp-note">Where the road began — the first stop, 2021. <span class="jp" lang="ja">始点</span></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="about-next-ch">CONTINUED IN CHAPTER 4 — EDUCATION <span class="jp" lang="ja">第四話</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 05 EDUCATION — 第四話 (Chapter 4) ============ -->
+  <section id="education" aria-label="Education — Chapter 4" data-chapter="第四話" data-title="EDUCATION" data-page="CHAPTER 4 · P. 005">
+    <div class="edu-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">第四話</span> — CHAPTER 4 · EDUCATION</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 005</p>
+      </div>
+      <h2 class="about-title">EDUCATION <span class="jp" lang="ja">第四話</span></h2>
+      <div class="about-title-rule" aria-hidden="true"></div>
+      <p class="edu-intro">Where the story was schooled — the classroom first, then the field.</p>
+      <p class="edu-legend">TIMELINE <b>◆</b> 2 CHAPTERS <b>◆</b> 2016 → PRESENT</p>
+
+      <div class="edu-timeline">
+        <ol class="edu-stops">
+          <li class="edu-stop edu-reveal" style="--d:.0s;--acc:var(--yel);--acc-ink:#171513">
+            <span class="edu-year" aria-hidden="true">2016</span>
+            <div class="edu-panel">
+              <span class="edu-no">01</span>
+              <p class="edu-kind">EDUCATION · SCHOOL</p>
+              <p class="edu-jp" lang="ja">学校</p>
+              <h3>SMK MUHAMMADIYAH 1 KLATEN UTARA</h3>
+              <p class="edu-sub">Teknik Komputer dan Jaringan</p>
+              <p class="edu-sub-en">Computer and Network Engineering</p>
+              <p><span class="edu-date">AUG 2016 — JUL 2019</span><span class="edu-status">COMPLETED</span></p>
+            </div>
+            <p class="edu-note">The classroom where the network story began. <span class="jp" lang="ja">始まり</span></p>
+          </li>
+          <li class="edu-stop edu-reveal" style="--d:.12s;--acc:var(--org);--acc-ink:#171513">
+            <span class="edu-year" aria-hidden="true">2020</span>
+            <div class="edu-panel tone">
+              <span class="edu-no">02</span>
+              <p class="edu-kind">CERTIFICATION · TRAINING</p>
+              <p class="edu-jp" lang="ja">資格</p>
+              <h3>CERTIFICATION OF COMPETENCIES</h3>
+              <p class="edu-sub">On The Job Training</p>
+              <p class="edu-sub-en">Griya Persada Convention Hotel &amp; Resort Kaliurang</p>
+              <p><span class="edu-date">JAN 2020 — PRESENT</span><span class="edu-status">VERIFIED</span></p>
+            </div>
+            <p class="edu-note">Certified in the field — learning by doing, on the job. <span class="jp" lang="ja">実地</span></p>
+          </li>
+        </ol>
+      </div>
+
+      <p class="about-next-ch">CONTINUED IN LAST PAGE — CONTACT <span class="jp" lang="ja">裏表紙</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 06 CONTACT — 裏表紙 (Last Page) ============ -->
+  <section id="contact" aria-label="Contact — Last Page" data-chapter="裏表紙" data-title="CONTACT" data-page="LAST PAGE · P. 006">
+    <div class="contact-inner">
+      <div class="about-head">
+        <p class="about-kicker"><span class="jp" lang="ja">裏表紙</span> — LAST PAGE · CONTACT</p>
+        <p class="about-page"><i aria-hidden="true"></i>P. 006</p>
+      </div>
+      <h2 class="about-title">CONTACT <span class="jp" lang="ja">裏表紙</span></h2>
+      <div class="about-title-rule" aria-hidden="true"></div>
+
+      <p class="contact-intro contact-reveal" style="--d:.0s">The next page is written together — reach out to me.</p>
+      <p class="contact-sub contact-reveal" style="--d:.08s">Available for new opportunities. Reach me on WhatsApp or by email.</p>
+
+      <div class="contact-links">
+        <a class="contact-card contact-reveal" style="--d:.16s;--acc:var(--verm);--acc-ink:#fffdf8" href="https://wa.me/+6283836186053" target="_blank" rel="noopener">
+          <span class="contact-card-no">01</span>
+          <p class="contact-card-kind">CHAT · WHATSAPP</p>
+          <p class="contact-card-jp" lang="ja">連絡</p>
+          <h3>WhatsApp</h3>
+          <p class="contact-card-hint">Start a conversation <span aria-hidden="true">↗</span></p>
+        </a>
+        <a class="contact-card contact-reveal" style="--d:.24s;--acc:var(--org);--acc-ink:#171513" href="mailto:ryan.fahri03@gmail.com">
+          <span class="contact-card-no">02</span>
+          <p class="contact-card-kind">WRITE · EMAIL</p>
+          <p class="contact-card-jp" lang="ja">手紙</p>
+          <h3>Email</h3>
+          <p class="contact-card-hint">Send a message <span aria-hidden="true">↗</span></p>
+        </a>
+      </div>
+
+      <form id="contact-form" class="contact-form contact-reveal" style="--d:.32s" action="https://formsubmit.co/ryan.fahri03@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New contact from Portfolio website">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="contact-form-title">WRITE ME A PAGE <span class="jp" lang="ja">手紙</span></p>
+        <div class="contact-field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required autocomplete="name">
+        </div>
+        <div class="contact-field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required autocomplete="email">
+        </div>
+        <div class="contact-field">
+          <label for="cf-subject">Subject</label>
+          <input id="cf-subject" name="subject" type="text" autocomplete="off">
+        </div>
+        <div class="contact-field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="4" required></textarea>
+        </div>
+        <button class="contact-submit" type="submit">Send Message</button>
+        <p id="cf-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="contact-end contact-reveal" style="--d:.4s" aria-hidden="true">
+        <div class="contact-end-rule"></div>
+        <p class="contact-end-text">THE END <span class="jp" lang="ja">終わり</span></p>
+        <p class="contact-end-sub">TO BE CONTINUED <span class="jp" lang="ja">つづく</span></p>
+      </div>
+      <p class="contact-foot contact-reveal" style="--d:.48s">Kab. Klaten, Jawa Tengah<br>© 2026 Ryan Fahri Atanto. All rights reserved.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>© 2026 Ryan Fahri Atanto — Manga Portfolio v3 · Cover</p>
+    <p class="foot-music">Music: “Haruka Kanata” — Asian Kung-Fu Generation</p>
+    <p class="foot-tbc">TO BE CONTINUED <span class="jp" lang="ja">つづく</span></p>
+  </footer>
+</main>
+
+<audio id="bgm" src="./assets/audio/haruka-kanata.mp3" loop preload="metadata"></audio>
+
+<!-- Tiket 1: page-wide sakuga tap FX canvas + brush cursor (both pointer-events:none) -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="brushCursor" aria-hidden="true"><svg viewBox="0 0 34 34"><path d="M27 2 L31 6 L21 16 L17 12 Z" fill="#171513"/><path d="M17 12 L21 16 L18.5 18.5 L14.5 14.5 Z" fill="#a63a2a"/><path d="M14.5 14.5 L18.5 18.5 C15 24 10 28.5 5 31 C7.5 25.5 11 20 14.5 14.5 Z" fill="#171513"/></svg></div>
+
+<script>
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(pointer: fine)').matches;
+  var smallScreen = window.matchMedia('(max-width: 768px)').matches;
+  var bgm = document.getElementById('bgm');
+  var start = document.getElementById('start');
+  var startBtn = document.getElementById('startBtn');
+  var turn = document.getElementById('pageTurn');
+  var hero = document.getElementById('hero');
+  var prologue = document.getElementById('prologue');
+  var musicStarted = false;
+  var fadeTimer = null;
+
+  /* ---------- music: starts on the first gesture (PRESS START),
+     fades in to 0.25, loops. No visible control by design. ---------- */
+  function fadeIn() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+    bgm.volume = 0;
+    fadeTimer = setInterval(function () {
+      var v = bgm.volume + 0.05;
+      if (v >= 0.25) { v = 0.25; clearInterval(fadeTimer); fadeTimer = null; }
+      bgm.volume = v;
+    }, 100);
+  }
+  function startMusic() {
+    if (musicStarted) { return; }
+    if (reduceMotion) { return; }
+    musicStarted = true;
+    var p = bgm.play();
+    if (p && p.catch) {
+      p.catch(function () { musicStarted = false; });
+    }
+    fadeIn();
+  }
+  function firstGesture() { startMusic(); }
+  document.addEventListener('pointerdown', firstGesture);
+  document.addEventListener('keydown', firstGesture);
+
+  /* ---------- enter: blur fades out slowly, then page turn (ink fade + SFX) ---------- */
+  function enter() {
+    if (document.body.classList.contains('entered')) { return; }
+    startMusic();
+    if (reduceMotion) {
+      document.body.classList.add('entered');
+      setTimeout(function () { cardArmed = true; }, 800);
+      window.scrollTo(0, 0);
+      prologue.setAttribute('tabindex', '-1');
+      prologue.focus({ preventScroll: true });
+      return;
+    }
+    document.body.classList.add('unblur');
+    setTimeout(function () {
+      turn.classList.add('on');
+      setTimeout(function () {
+        document.body.classList.add('entered');
+        setTimeout(function () { cardArmed = true; }, 800);
+        window.scrollTo(0, 0);
+        prologue.setAttribute('tabindex', '-1');
+        prologue.focus({ preventScroll: true });
+        setTimeout(function () { turn.classList.remove('on'); }, 80);
+      }, 420);
+    }, 1200);
+  }
+  startBtn.addEventListener('click', enter);
+  start.addEventListener('click', function () { enter(); });
+
+  /* ---------- falling leaves: ink-drawn maple + cherry petals,
+     same palette as the artwork (ink / muted vermilion / paper),
+     varied size + opacity for depth, drifting behind the text. ---------- */
+  var MAPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L13.8 6.5 L18.5 4 L16.8 8.8 L22 9.5 L17.5 12.5 L20.5 17 L15 15.5 L13.5 21 L12 16.5 L10.5 21 L9 15.5 L3.5 17 L6.5 12.5 L2 9.5 L7.2 8.8 L5.5 4 L10.2 6.5 Z" fill="FILL" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var PETAL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 C14.5 6.5 19.5 8 19.5 13 C19.5 17.5 16 21 12 21.5 C8 21 4.5 17.5 4.5 13 C4.5 8 9.5 6.5 12 2.5 Z" fill="FILL" stroke="#171513" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+  var FILLS = ['#a63a2a', '#a63a2a', '#171513', '#fffdf8'];
+  function makeLeaves(container) {
+    /* Hero + Prologue leaves are tuned to sit inside the artwork (dimmer,
+       smaller, fewer, slower) — Start keeps its original livelier values. */
+    var inHero = !!container.closest('#hero, #prologue');
+    var count = smallScreen ? (inHero ? 6 : 7) : (inHero ? 10 : 12);
+    for (var i = 0; i < count; i++) {
+      var leaf = document.createElement('span');
+      leaf.className = 'leaf';
+      var size = inHero ? 10 + Math.round(Math.random() * 10) : 12 + Math.round(Math.random() * 14); /* hero 10–20px, start 12–26px */
+      var fill = FILLS[Math.floor(Math.random() * FILLS.length)];
+      var shape = Math.random() < 0.55 ? MAPLE : PETAL;
+      leaf.style.setProperty('--x', (Math.random() * 96).toFixed(1) + '%');
+      leaf.style.setProperty('--s', size + 'px');
+      leaf.style.setProperty('--o', inHero ? (0.25 + Math.random() * 0.30).toFixed(2) : (0.35 + Math.random() * 0.45).toFixed(2));
+      leaf.style.setProperty('--dur', inHero ? (24 + Math.random() * 16).toFixed(1) + 's' : (18 + Math.random() * 14).toFixed(1) + 's');
+      leaf.style.setProperty('--delay', (-Math.random() * 30).toFixed(1) + 's');
+      leaf.style.setProperty('--sway', inHero ? (14 + Math.round(Math.random() * 20)) + 'px' : (20 + Math.round(Math.random() * 30)) + 'px');
+      leaf.innerHTML = shape.replace('FILL', fill);
+      container.appendChild(leaf);
+    }
+  }
+  if (!reduceMotion) {
+    var leafBoxes = document.querySelectorAll('[data-leaves]');
+    for (var li = 0; li < leafBoxes.length; li++) { makeLeaves(leafBoxes[li]); }
+  }
+
+  /* ---------- parallax: mouse (fine pointers) + scroll.
+     Layers move at different speeds for scene depth;
+     the text itself never moves, so it stays readable. ---------- */
+  var px = { x: 0, y: 0, tx: 0, ty: 0 };
+  var rafId = null;
+  function applyParallax() {
+    px.x += (px.tx - px.x) * 0.08;
+    px.y += (px.ty - px.y) * 0.08;
+    if (Math.abs(px.tx - px.x) < 0.001 && Math.abs(px.ty - px.y) < 0.001) {
+      rafId = null;
+      return;
+    }
+    start.style.setProperty('--mx', px.x.toFixed(3));
+    start.style.setProperty('--my', px.y.toFixed(3));
+    hero.style.setProperty('--mx', px.x.toFixed(3));
+    hero.style.setProperty('--my', px.y.toFixed(3));
+    prologue.style.setProperty('--mx', px.x.toFixed(3));
+    prologue.style.setProperty('--my', px.y.toFixed(3));
+    rafId = requestAnimationFrame(applyParallax);
+  }
+  function onPointerMove(e) {
+    px.tx = (e.clientX / window.innerWidth) * 2 - 1;
+    px.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    if (!rafId) { rafId = requestAnimationFrame(applyParallax); }
+  }
+  function onScroll() {
+    var y = window.scrollY || 0;
+    var h = hero.offsetHeight || 1;
+    var sy = y < h ? -Math.min(40, y * 0.08) : -40;
+    hero.style.setProperty('--sy', sy.toFixed(1));
+    /* Prologue is the first section (offsetTop 0): its wallpaper drifts
+       up as you scroll away from it, same clamp as Hero. */
+    var py = y - prologue.offsetTop;
+    var psy = py <= 0 ? 0 : -Math.min(40, py * 0.08);
+    prologue.style.setProperty('--sy', psy.toFixed(1));
+  }
+  if (!reduceMotion) {
+    if (finePointer) {
+      document.addEventListener('pointermove', onPointerMove, { passive: true });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- TIKET 1 — global sakuga tap FX (impact frame at the tap point)
+     Pattern from finktheartist/sakuga-vfx button: spiky burst star + crystal
+     shards + 4 smoke puffs + 3 drifting smoke rings + ドン！ SFX + motion ticks.
+     One page-wide canvas, pointer-events:none — it never blocks input.
+     Fires on EVERY pointerdown anywhere: empty area, image, text, buttons,
+     links, panels. Off under prefers-reduced-motion. ---------- */
+  var fxCv = null, fxCx = null, fxDpr = 1, fxParts = [], fxRaf = 0, fxLast = 0;
+  function fxSize() {
+    if (!fxCv) { return; }
+    fxDpr = Math.min(2, window.devicePixelRatio || 1);
+    fxCv.width = Math.round(window.innerWidth * fxDpr);
+    fxCv.height = Math.round(window.innerHeight * fxDpr);
+    fxCv.style.width = window.innerWidth + 'px';
+    fxCv.style.height = window.innerHeight + 'px';
+    fxCx.setTransform(fxDpr, 0, 0, fxDpr, 0, 0);
+  }
+  function fxEnsure() {
+    if (fxCv) { return true; }
+    fxCv = document.getElementById('fx');
+    if (!fxCv) { return false; }
+    fxCx = fxCv.getContext('2d');
+    fxSize();
+    window.addEventListener('resize', fxSize);
+    return true;
+  }
+  function fxStar(cx, cy, r, spikes, rot) {
+    fxCx.beginPath();
+    for (var i = 0; i < spikes * 2; i++) {
+      var rr = (i % 2 === 0) ? r : r * 0.34;
+      var a = rot + (i / (spikes * 2)) * Math.PI * 2;
+      var px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+      if (i === 0) { fxCx.moveTo(px, py); } else { fxCx.lineTo(px, py); }
+    }
+    fxCx.closePath();
+  }
+  function fxSpawn(x, y) {
+    if (reduceMotion || !fxEnsure()) { return; }
+    /* cap concurrent bursts so rapid taps never pile up */
+    var bursts = 0, bi;
+    for (bi = 0; bi < fxParts.length; bi++) { if (fxParts[bi].kind === 'burst') { bursts++; } }
+    if (bursts >= 8) {
+      for (bi = 0; bi < fxParts.length; bi++) {
+        if (fxParts[bi].kind === 'burst') { fxParts.splice(bi, 1); break; }
+      }
+    }
+    var now = performance.now();
+    fxParts.push({ kind: 'burst', x: x, y: y, t0: now, life: 480, r: 62, spikes: 17, rot: Math.random() * Math.PI });
+    /* crystal shards — long facets, tumbling, falling */
+    for (var s = 0; s < 11; s++) {
+      var a = (s / 11) * Math.PI * 2 + Math.random() * 0.5;
+      var sp = 150 + Math.random() * 160;
+      fxParts.push({ kind: 'shard', x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 60,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 12,
+        t0: now, life: 950, size: 7 + Math.random() * 5,
+        col: s % 3 === 0 ? '#a63a2a' : (s % 3 === 1 ? '#171513' : '#fffdf8') });
+    }
+    /* smoke puffs at the four corners */
+    var dirs = [[-1, -0.5], [1, -1], [-1, 0.9], [1, 1]];
+    for (var p = 0; p < 4; p++) {
+      fxParts.push({ kind: 'puff', x: x + dirs[p][0] * 46, y: y + dirs[p][1] * 30,
+        vx: dirs[p][0] * 46, vy: dirs[p][1] * 30 - 6, t0: now, life: 750 + Math.random() * 300, size: 12 + Math.random() * 5 });
+    }
+    /* smoke rings drifting up-right, staggered like the original */
+    var rings = [[6, -44, 30, 22, -52, 0, 1250], [54, -50, 18, 34, -40, 90, 1100], [86, -46, 10, 40, -30, 170, 950]];
+    for (var d = 0; d < 3; d++) {
+      fxParts.push({ kind: 'donut', x: x + rings[d][0], y: y + rings[d][1], r: rings[d][2],
+        vx: rings[d][3], vy: rings[d][4], t0: now + rings[d][5], life: rings[d][6] });
+    }
+    /* ドン！ SFX above the tap point (clamped so it never leaves the top edge) */
+    fxParts.push({ kind: 'sfx', x: x + 10, y: Math.max(52, y - 84), t0: now, life: 1050, size: 48, rot: -0.12 });
+    /* motion ticks on both sides */
+    for (var t = 0; t < 4; t++) {
+      var side = t < 2 ? -1 : 1;
+      fxParts.push({ kind: 'tick', x: x + side * (86 + t * 8), y: y - 58 + t * 14,
+        dir: side > 0 ? -0.7 : -2.4, t0: now, life: 450, len: 20 });
+    }
+    if (!fxRaf) { fxLast = now; fxRaf = requestAnimationFrame(fxFrame); }
+  }
+  function fxFrame(now) {
+    var dt = Math.min(0.034, (now - fxLast) / 1000); fxLast = now;
+    fxCx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    var alive = false;
+    for (var i = fxParts.length - 1; i >= 0; i--) {
+      var p = fxParts[i];
+      if (p.kind === 'trail' && document.body.classList.contains('card-open')) { fxParts.splice(i, 1); continue; } /* trail never survives on top of the chapter card */
+      var age = now - p.t0;
+      if (age < 0) { alive = true; continue; } /* not started yet (staggered rings) */
+      var k = age / p.life;
+      if (k >= 1) { fxParts.splice(i, 1); continue; }
+      alive = true;
+      fxDraw(p, k, dt);
+    }
+    if (alive && fxParts.length) { fxRaf = requestAnimationFrame(fxFrame); }
+    else { fxRaf = 0; fxCx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+  }
+  function fxDraw(p, k, dt) {
+    var g = fxCx;
+    if (p.kind === 'burst') {
+      /* spiky star: ink star + smaller white star on top; points thin to nothing */
+      var r = p.r * (1 + k * 0.25);
+      var a = 1 - k;
+      g.save();
+      g.globalAlpha = a * 0.92;
+      g.fillStyle = '#171513';
+      fxStar(p.x, p.y, r, p.spikes, p.rot);
+      g.fill();
+      g.globalAlpha = a;
+      g.fillStyle = '#fffdf8';
+      fxStar(p.x, p.y, r * 0.62, p.spikes, p.rot + 0.09);
+      g.fill();
+      g.restore();
+    } else if (p.kind === 'shard') {
+      /* crystal facet: long kite, tumbling, gravity */
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; p.rot += p.vr * dt;
+      var s = p.size * (1 - k * 0.4);
+      g.save();
+      g.globalAlpha = 1 - k;
+      g.translate(p.x, p.y); g.rotate(p.rot);
+      g.fillStyle = p.col;
+      g.beginPath(); g.moveTo(0, -s * 1.6); g.lineTo(s * 0.55, 0); g.lineTo(0, s * 1.6); g.lineTo(-s * 0.55, 0); g.closePath(); g.fill();
+      g.strokeStyle = '#171513'; g.lineWidth = 1; g.stroke();
+      g.restore();
+    } else if (p.kind === 'puff') {
+      /* smoke cloud: lobes swell with overshoot, roll, shrink away */
+      var grow = k < 0.3 ? (k / 0.3) * 1.15 : 1.15 - (k - 0.3) * 0.45;
+      var pr = p.size * grow;
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      g.save();
+      g.globalAlpha = (1 - k) * 0.9;
+      g.fillStyle = '#fffdf8'; g.strokeStyle = '#171513'; g.lineWidth = 1.5;
+      var lobes = [[-0.9, 0.2, 0.7], [0, -0.35, 0.85], [0.9, 0.15, 0.65], [0.2, 0.35, 0.6]];
+      g.beginPath();
+      for (var l = 0; l < lobes.length; l++) {
+        g.moveTo(p.x + lobes[l][0] * pr + lobes[l][2] * pr, p.y + lobes[l][1] * pr);
+        g.arc(p.x + lobes[l][0] * pr, p.y + lobes[l][1] * pr, lobes[l][2] * pr, 0, Math.PI * 2);
+      }
+      g.fill(); g.stroke();
+      g.restore();
+    } else if (p.kind === 'donut') {
+      /* smoke ring: lumpy hoop drifting up-right, shrinking */
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      var rr = p.r * (1 - k * 0.55);
+      g.save();
+      g.globalAlpha = (1 - k) * 0.85;
+      g.strokeStyle = '#171513'; g.lineWidth = 4;
+      g.beginPath();
+      g.ellipse(p.x, p.y, rr, rr * 0.72, -0.25, 0, Math.PI * 2);
+      g.stroke();
+      g.restore();
+    } else if (p.kind === 'sfx') {
+      /* ドン！ — Dela Gothic One, vermilion with white edge + ink shadow */
+      var pop = k < 0.18 ? 0.7 + (k / 0.18) * 0.55 : 1.25 - (k - 0.18) * 0.3;
+      g.save();
+      g.translate(p.x, p.y); g.rotate(p.rot); g.scale(pop, pop);
+      g.globalAlpha = k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+      g.font = p.size + "px 'Dela Gothic One','Bangers',sans-serif";
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.lineWidth = 7; g.strokeStyle = '#fffdf8';
+      g.strokeText('ドン！', 0, 0);
+      g.fillStyle = '#a63a2a';
+      g.fillText('ドン！', 0, 0);
+      g.restore();
+    } else if (p.kind === 'tick') {
+      /* short motion line */
+      g.save();
+      g.globalAlpha = 1 - k;
+      g.strokeStyle = '#171513'; g.lineWidth = 3; g.lineCap = 'round';
+      var dx = Math.cos(p.dir) * p.len, dy = Math.sin(p.dir) * p.len;
+      g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + dx, p.y + dy); g.stroke();
+      g.restore();
+    } else if (p.kind === 'trail') {
+      /* brush-ink trail segment: thin stroke fading out; round caps join segments into one stroke */
+      g.save();
+      g.globalAlpha = 0.5 * (1 - k);
+      g.strokeStyle = '#171513'; g.lineWidth = 4; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(p.x1, p.y1); g.lineTo(p.x2, p.y2); g.stroke();
+      g.restore();
+    }
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (document.body.classList.contains('card-open')) { return; } /* no tap burst on top of the chapter card */
+    if (e.target && e.target.closest && e.target.closest('a[href^="#"]')) { return; } /* jump links open the card — no burst under it */
+    if (e.target && e.target.closest && e.target.closest('#chapnavToggle')) { return; } /* MENU toggle opens the dropdown right under it — no burst over its first row */
+    fxSpawn(e.clientX, e.clientY);
+  });
+
+  /* ---------- cursor trail — ink brush stroke behind the mouse (desktop only)
+     Raw pointer position, 14px distance throttle so it reads as one continuous
+     stroke, not dots; segments fade out in ~0.9s, max ~80 alive. Off for touch,
+     off under prefers-reduced-motion, never on top of the chapter card. ---------- */
+  var trailLast = null;
+  document.addEventListener('pointermove', function (e) {
+    if (!finePointer || reduceMotion) { return; }
+    if (e.pointerType && e.pointerType !== 'mouse') { return; }
+    if (document.body.classList.contains('card-open')) { trailLast = null; return; }
+    if (!fxEnsure()) { return; }
+    var x = e.clientX, y = e.clientY;
+    if (!trailLast) { trailLast = { x: x, y: y }; return; }
+    var dx = x - trailLast.x, dy = y - trailLast.y;
+    if (dx * dx + dy * dy > 200 * 200) { trailLast = { x: x, y: y }; return; } /* re-entry jump — no long streak across the screen */
+    if (dx * dx + dy * dy < 14 * 14) { return; }
+    var trails = 0, ti;
+    for (ti = 0; ti < fxParts.length; ti++) { if (fxParts[ti].kind === 'trail') { trails++; } }
+    if (trails >= 80) {
+      for (ti = 0; ti < fxParts.length; ti++) {
+        if (fxParts[ti].kind === 'trail') { fxParts.splice(ti, 1); break; }
+      }
+    }
+    fxParts.push({ kind: 'trail', x1: trailLast.x, y1: trailLast.y, x2: x, y2: y, t0: performance.now(), life: 900 });
+    if (!fxRaf) { fxLast = performance.now(); fxRaf = requestAnimationFrame(fxFrame); }
+    trailLast = { x: x, y: y };
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { trailLast = null; });
+
+  /* ---------- TIKET 1 — brush cursor (desktop, fine pointers only)
+     Ink brush tip follows the mouse with a slight lag; it squashes on press
+     (sakuga press feel) and grows over links/buttons. Off for touch and
+     under prefers-reduced-motion. ---------- */
+  var brush = null;
+  var bPos = { x: -100, y: -100, tx: -100, ty: -100, rot: -6, tr: -6, s: 1, ts: 1 };
+  var bRaf = 0;
+  function brushApply() {
+    bPos.x += (bPos.tx - bPos.x) * 0.4;
+    bPos.y += (bPos.ty - bPos.y) * 0.4;
+    bPos.rot += (bPos.tr - bPos.rot) * 0.25;
+    bPos.s += (bPos.ts - bPos.s) * 0.25;
+    brush.style.transform = 'translate(' + (bPos.x - 5).toFixed(1) + 'px,' + (bPos.y - 31).toFixed(1) + 'px) rotate(' + bPos.rot.toFixed(1) + 'deg) scale(' + bPos.s.toFixed(3) + ')';
+    if (Math.abs(bPos.tx - bPos.x) > 0.1 || Math.abs(bPos.ty - bPos.y) > 0.1 || Math.abs(bPos.tr - bPos.rot) > 0.05 || Math.abs(bPos.ts - bPos.s) > 0.005) {
+      bRaf = requestAnimationFrame(brushApply);
+    } else { bRaf = 0; }
+  }
+  function brushKick() { if (!bRaf) { bRaf = requestAnimationFrame(brushApply); } }
+  if (finePointer && !reduceMotion) {
+    brush = document.getElementById('brushCursor');
+    if (brush) {
+      document.documentElement.classList.add('brush-on');
+      document.addEventListener('pointermove', function (e) {
+        if (e.pointerType && e.pointerType !== 'mouse') { return; }
+        bPos.tx = e.clientX; bPos.ty = e.clientY;
+        var inter = e.target && e.target.closest ? e.target.closest('a,button') : null;
+        bPos.ts = inter ? 1.18 : 1;
+        bPos.tr = inter ? -2 : -6;
+        brushKick();
+      }, { passive: true });
+      document.addEventListener('pointerdown', function () { bPos.ts = 0.85; bPos.tr = -14; brushKick(); });
+      document.addEventListener('pointerup', function () { bPos.ts = 1; bPos.tr = -6; brushKick(); });
+      document.addEventListener('mouseleave', function () { brush.style.opacity = '0'; });
+      document.addEventListener('mouseenter', function () { brush.style.opacity = '1'; });
+    }
+  }
+
+  /* ---------- TIKET 3 — chapter title card between sections ----------
+     Card slams in (200ms), holds (400ms scroll / 550ms jump), then splits
+     open (350ms). Data comes from the section's data-* attributes, so
+     future sections (Skills, Experience, ...) work with no code change.
+     Fast scrolls never queue cards: a new play cancels the old one and
+     only the newest section's card plays. Jumps lock out scroll cards
+     while the smooth scroll is running. ---------- */
+  var chapterCard = document.getElementById('chapterCard');
+  var ccJp = chapterCard ? chapterCard.querySelector('.cc-jp') : null;
+  var ccTitle = chapterCard ? chapterCard.querySelector('.cc-title') : null;
+  var ccPage = chapterCard ? chapterCard.querySelector('.cc-page') : null;
+  var cardGen = 0, cardT1 = 0, cardT2 = 0;
+  var lastCardSection = null, cardArmed = false, jumpLock = false, jumpSection = null;
+
+  function playChapterCard(section, mode) {
+    if (!chapterCard || reduceMotion || !section) { return; }
+    var gen = ++cardGen;
+    if (ccJp) { ccJp.textContent = section.getAttribute('data-chapter') || ''; }
+    if (ccTitle) { ccTitle.textContent = section.getAttribute('data-title') || ''; }
+    if (ccPage) { ccPage.textContent = section.getAttribute('data-page') || ''; }
+    lastCardSection = section;
+    /* interrupt a mid-split card cleanly: snap halves back, no animation */
+    chapterCard.classList.add('snap');
+    chapterCard.classList.remove('split');
+    void chapterCard.offsetWidth;
+    chapterCard.classList.remove('snap');
+    chapterCard.classList.remove('slam');
+    void chapterCard.offsetWidth;
+    chapterCard.classList.add('playing', 'slam');
+    document.body.classList.add('card-open');
+    var hold = mode === 'jump' ? 550 : 400;
+    clearTimeout(cardT1); clearTimeout(cardT2);
+    cardT1 = setTimeout(function () {
+      if (gen !== cardGen) { return; }
+      chapterCard.classList.add('split');
+      cardT2 = setTimeout(function () {
+        if (gen !== cardGen) { return; }
+        chapterCard.classList.remove('playing', 'slam', 'split');
+        document.body.classList.remove('card-open');
+      }, 380);
+    }, 200 + hold);
+  }
+
+  if (chapterCard && !reduceMotion && 'IntersectionObserver' in window) {
+    var cardSections = document.querySelectorAll('section[data-chapter]');
+    var cardIO = new IntersectionObserver(function (entries) {
+      if (!cardArmed || jumpLock) { return; }
+      for (var i = 0; i < entries.length; i++) {
+        var sec = entries[i].target;
+        if (entries[i].isIntersecting && sec !== lastCardSection && sec !== jumpSection) {
+          playChapterCard(sec, 'scroll');
+        }
+      }
+    }, { threshold: 0.25 }); /* 0.25, not 0.4: tall sections (About = 1945px) show only ~40% at their top on phones, so 0.4 sits exactly on the edge and the card often never fires there */
+    for (var ci = 0; ci < cardSections.length; ci++) { cardIO.observe(cardSections[ci]); }
+    /* anchor jumps (Contents / navbar / OPEN THE BOOK): the card plays for
+       the destination section; scroll-triggered cards stay locked out
+       while the smooth scroll runs underneath. */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) { return; }
+      var id = a.getAttribute('href').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      if (!target || !target.hasAttribute('data-chapter')) { return; }
+      if (target === lastCardSection) { return; }
+      jumpSection = target;
+      jumpLock = true;
+      playChapterCard(target, 'jump');
+      setTimeout(function () { jumpLock = false; jumpSection = null; }, 1400);
+    });
+  }
+
+  /* ---------- TIKET 4 — chapter navbar ----------
+     Fixed top bar, hidden on Start. Links are plain a[href^="#"] anchors,
+     so the existing chapter-card jump handler plays the card — this block
+     only handles the mobile dropdown and the active-chapter highlight
+     (its own IntersectionObserver, independent of the card's). ---------- */
+  var chapnav = document.getElementById('chapnav');
+  var chapnavToggle = document.getElementById('chapnavToggle');
+  var chapnavNow = document.getElementById('chapnavNow');
+  var chapnavLinks = chapnav ? chapnav.querySelectorAll('.chapnav-list a') : [];
+  var NAV_LABELS = {
+    prologue: ['序章', 'PROLOGUE'],
+    hero: ['表紙', 'COVER'], 'daftar-isi': ['目次', 'CONTENTS'],
+    about: ['第一話', 'ABOUT'], skills: ['第二話', 'SKILLS'],
+    experience: ['第三話', 'EXPERIENCE'], education: ['第四話', 'EDUCATION'],
+    contact: ['裏表紙', 'CONTACT']
+  };
+
+  function setActiveNav(id) {
+    if (!chapnav || !NAV_LABELS[id]) { return; }
+    for (var i = 0; i < chapnavLinks.length; i++) {
+      var link = chapnavLinks[i];
+      if (link.getAttribute('href') === '#' + id) {
+        link.classList.add('active');
+        link.setAttribute('aria-current', 'true');
+      } else {
+        link.classList.remove('active');
+        link.removeAttribute('aria-current');
+      }
+    }
+    if (chapnavNow) {
+      chapnavNow.innerHTML = '<span class="jp" lang="ja">' + NAV_LABELS[id][0] + '</span> ' + NAV_LABELS[id][1];
+    }
+  }
+
+  function closeChapnav() {
+    if (!chapnav) { return; }
+    chapnav.classList.remove('open');
+    if (chapnavToggle) { chapnavToggle.setAttribute('aria-expanded', 'false'); }
+  }
+
+  if (chapnavToggle && chapnav) {
+    chapnavToggle.addEventListener('click', function () {
+      var open = chapnav.classList.toggle('open');
+      chapnavToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    /* tap a link: the anchor jump + chapter card run; just close the panel */
+    chapnav.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (a) { closeChapnav(); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeChapnav(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (chapnav.classList.contains('open') && !chapnav.contains(e.target)) { closeChapnav(); }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 768) { closeChapnav(); }
+    });
+  }
+
+  if (chapnav && 'IntersectionObserver' in window) {
+    var navSections = document.querySelectorAll('section[data-chapter]');
+    var navIO = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) { setActiveNav(entries[i].target.id); }
+      }
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    for (var ni = 0; ni < navSections.length; ni++) { navIO.observe(navSections[ni]); }
+    /* last page: pin CONTACT when the bottom of the page is reached,
+       in case the section is ever shorter than the observer band */
+    var navTicking = false;
+    window.addEventListener('scroll', function () {
+      if (navTicking) { return; }
+      navTicking = true;
+      requestAnimationFrame(function () {
+        navTicking = false;
+        if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 8) {
+          setActiveNav('contact');
+        }
+      });
+    }, { passive: true });
+    setActiveNav('hero');
+  }
+
+  /* ---------- Prologue: panel + narration cascade in on scroll (IntersectionObserver) ---------- */
+  var prologuePanels = document.querySelectorAll('.prologue-reveal');
+  function showProloguePanels() {
+    for (var pi = 0; pi < prologuePanels.length; pi++) { prologuePanels[pi].classList.add('in-view'); }
+  }
+  if (prologuePanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showProloguePanels();
+    } else {
+      var prologueIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in-view');
+            prologueIO.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var pj = 0; pj < prologuePanels.length; pj++) { prologueIO.observe(prologuePanels[pj]); }
+    }
+  }
+
+  /* ---------- About: panels cascade in on scroll (IntersectionObserver) ---------- */
+  var aboutPanels = document.querySelectorAll('.about-reveal');
+  function showAboutPanels() {
+    for (var ai = 0; ai < aboutPanels.length; ai++) { aboutPanels[ai].classList.add('in-view'); }
+  }
+  if (aboutPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showAboutPanels();
+    } else {
+      var aboutIO = new IntersectionObserver(function (entries) {
+        for (var ei = 0; ei < entries.length; ei++) {
+          if (entries[ei].isIntersecting) {
+            entries[ei].target.classList.add('in-view');
+            aboutIO.unobserve(entries[ei].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var aj = 0; aj < aboutPanels.length; aj++) { aboutIO.observe(aboutPanels[aj]); }
+    }
+  }
+
+  /* ---------- Skills: panels cascade in on scroll (IntersectionObserver) ---------- */
+  var skillsPanels = document.querySelectorAll('.skills-reveal');
+  function showSkillsPanels() {
+    for (var si = 0; si < skillsPanels.length; si++) { skillsPanels[si].classList.add('in-view'); }
+  }
+  if (skillsPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showSkillsPanels();
+    } else {
+      var skillsIO = new IntersectionObserver(function (entries) {
+        for (var ei = 0; ei < entries.length; ei++) {
+          if (entries[ei].isIntersecting) {
+            entries[ei].target.classList.add('in-view');
+            skillsIO.unobserve(entries[ei].target);
+          }
+        }
+      }, { threshold: 0.15 });
+      for (var sj = 0; sj < skillsPanels.length; sj++) { skillsIO.observe(skillsPanels[sj]); }
+    }
+  }
+
+  /* ---------- Experience: panels cascade in on scroll (IntersectionObserver),
+     route markers fill as the camera reaches each stop, and the rail's
+     progress line grows with the scroll through the journey. ---------- */
+  var expPanels = document.querySelectorAll('.exp-reveal');
+  var expStops = document.querySelectorAll('.exp-stop');
+  var expJourney = document.querySelector('.exp-journey');
+  var expProgress = document.querySelector('.exp-progress');
+  function showExpPanels() {
+    for (var ei = 0; ei < expPanels.length; ei++) { expPanels[ei].classList.add('in-view'); }
+    for (var ej = 0; ej < expStops.length; ej++) { expStops[ej].classList.add('done'); }
+    if (expProgress) { expProgress.style.height = 'calc(100% - 52px)'; }
+  }
+  if (expPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showExpPanels();
+    } else {
+      var expIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in-view');
+            expIO.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var ek = 0; ek < expPanels.length; ek++) { expIO.observe(expPanels[ek]); }
+      /* markers fill once their stop has been walked past (upper 65% of the screen) */
+      var expMarkIO = new IntersectionObserver(function (entries) {
+        for (var m = 0; m < entries.length; m++) {
+          if (entries[m].isIntersecting) {
+            entries[m].target.classList.add('done');
+            expMarkIO.unobserve(entries[m].target);
+          }
+        }
+      }, { rootMargin: '0px 0px -35% 0px', threshold: 0 });
+      for (var em = 0; em < expStops.length; em++) { expMarkIO.observe(expStops[em]); }
+      /* rail progress: how far the journey's centre line has been walked */
+      var expTicking = false;
+      function updateExpProgress() {
+        expTicking = false;
+        if (!expJourney || !expProgress) { return; }
+        var r = expJourney.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var p = (vh * 0.6 - r.top) / r.height;
+        if (p < 0) { p = 0; }
+        if (p > 1) { p = 1; }
+        expProgress.style.height = 'calc(' + (p * 100).toFixed(1) + '% - ' + (p * 52).toFixed(1) + 'px)';
+      }
+      window.addEventListener('scroll', function () {
+        if (!expTicking) { expTicking = true; requestAnimationFrame(updateExpProgress); }
+      }, { passive: true });
+      window.addEventListener('resize', updateExpProgress);
+      updateExpProgress();
+    }
+  }
+
+  /* ---------- Education: panels cascade in on scroll (IntersectionObserver) ---------- */
+  var eduPanels = document.querySelectorAll('.edu-reveal');
+  function showEduPanels() {
+    for (var di = 0; di < eduPanels.length; di++) { eduPanels[di].classList.add('in-view'); }
+  }
+  if (eduPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showEduPanels();
+    } else {
+      var eduIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in-view');
+            eduIO.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var dj = 0; dj < eduPanels.length; dj++) { eduIO.observe(eduPanels[dj]); }
+    }
+  }
+
+  /* ---------- Contact: panels cascade in on scroll (IntersectionObserver) ---------- */
+  var contactPanels = document.querySelectorAll('.contact-reveal');
+  function showContactPanels() {
+    for (var ci = 0; ci < contactPanels.length; ci++) { contactPanels[ci].classList.add('in-view'); }
+  }
+  if (contactPanels.length) {
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      showContactPanels();
+    } else {
+      var contactIO = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('in-view');
+            contactIO.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.2 });
+      for (var cj = 0; cj < contactPanels.length; cj++) { contactIO.observe(contactPanels[cj]); }
+    }
+  }
+
+  /* ---------- Contact form: status line on submit; FormSubmit handles delivery ---------- */
+  var contactForm = document.getElementById('contact-form');
+  var contactStatus = document.getElementById('cf-status');
+  if (contactForm && contactStatus) {
+    contactForm.addEventListener('submit', function () {
+      contactStatus.textContent = 'Sending…';
+    });
+  }
+})();
+</script>
+</body>
+</html>
